@@ -1,0 +1,678 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance engine project plan</title>
+<meta name="claude:search" content="Project plan for a finance engine for small non-life insurers under IFRS 17 PAA: premium and claims data, reserving, IFRS 17 measurement, journal postings, P&amp;L and controlling. Shows five phases of milestones with hand-check tests, the decisions to take before work starts, risks and backlog. A roadmap and decision list in a black-and-white layout with mint highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#a9a9a9);--line:light-dark(#e3e3e3,#2a2a2a);--mint:#b8f5d0;--on:light-dark(#111,#b8f5d0);--soft:light-dark(#f4f4f4,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:28px;margin-top:2.2em}h3{font-size:19px;margin-top:1.6em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--mint);color:#111}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:40px}
+header p{font-size:17px;max-width:60ch}.kick{font-weight:600;margin:0 0 10px}
+.big{font:700 64px/1 "Space Grotesk",sans-serif;margin:8px 0 4px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.steps li{background:#fff;border-radius:10px;padding:10px 12px;display:grid;gap:4px}
+.ph{font-size:14px}.ms{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:8px;font-size:14px;color:#222}
+.ms em{font-style:normal;font-weight:600}.ms i{font-style:normal;color:#666}
+.done{font-size:14px;margin-top:6px}
+nav.scroll{display:flex;gap:18px;padding:12px 20px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+nav a{color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+ul.dec{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+ul.dec li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:14px}
+ul.dec .n{font:700 28px/1 "Space Grotesk",sans-serif;color:var(--on)}ul.dec p{margin:4px 0 0;color:var(--mut);font-size:15px}
+ul.dec li:first-child{background:var(--mint);color:#111;border-color:var(--mint)}ul.dec li:first-child p,ul.dec li:first-child .n{color:#111}
+ul.att li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+td:first-child{white-space:nowrap}
+footer{padding:40px 20px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.big{font-size:52px}}
+</style></head><body>
+<header><div class="wrap">
+<div>
+<p class="kick">IFRS 17 managed close · plan of 13 Dec 2026</p>
+<h1>One engine from premium and claims data to controlling, in five phases</h1>
+<p>Every business event goes into one shared event ledger, then flows through reserving, IFRS 17 PAA, journal postings, trial balance, P&amp;L and balance sheet, controlling and the audit pack. Three agents built this plan: the IFRS 17 expert, the insurance accounting expert and the project manager.</p>
+<p class="big">8</p>
+<p><b>decisions from you before Milestone 1 can start.</b> Nothing is decided and nothing starts without your OK. The first is a scope change: your charter says the premium &amp; claims system is “Later”.</p>
+</div>
+<div><ol class="steps"><li><b class="ph">A · Foundation</b><span class="ms"><em>M1</em>Data model, event ledger, generator, validation<i>L</i></span></li><li><b class="ph">B · Actuarial core</b><span class="ms"><em>M2</em>Reserving: triangles, CL, BF, bootstrap<i>M</i></span><span class="ms"><em>M3</em>PAA: LRC, revenue, LIC, discounting, RA, IFIE<i>L</i></span><span class="ms"><em>M4</em>Onerous test, reinsurance held<i>L</i></span></li><li><b class="ph">C · Finance</b><span class="ms"><em>M5a</em>Posting engine, period control, TB / P&amp;L / BS<i>L</i></span><span class="ms"><em>M5b</em>FX, disclosure tables<i>M</i></span></li><li><b class="ph">D · Management &amp; audit</b><span class="ms"><em>M6</em>Controlling pack, dashboard<i>M</i></span><span class="ms"><em>M7</em>Release gate, audit pack, close run CLI<i>M</i></span></li><li><b class="ph">E · Front end</b><span class="ms"><em>M8</em>Thin premium &amp; claims admin (if decision 1 = c)<i>M–L</i></span></li></ol>
+<p class="done">Milestone 0, the Excel prototype, is done: all 21 checks pass. Sizes S/M/L are the experts’ estimates; no dates set yet.</p></div>
+</div></header>
+<nav class="scroll"><a href="#decide">Decide first</a><a href="#attention">Needs your attention</a><a href="#2-milestones">2. Milestones</a><a href="#3-current-focus-and-next-actions">3. Current focus and next actions</a><a href="#4-decisions-waiting-for-the-user">4. Decisions waiting for the user</a><a href="#5-risks">5. Risks</a><a href="#6-backlog-not-in-this-plan">6. Backlog (not in this plan)</a><a href="#7-change-log">7. Change log</a></nav>
+<main class="wrap">
+<h2 id="decide">Decide first: the 8 decisions before Milestone 1</h2>
+<p>Each card shows the experts’ recommendation. Details and options are in section 4A below.</p>
+<ul class="dec"><li><span class="n">1</span><div><b>Scope change: premium &amp; claims system</b><p>Option (c): template + event ledger through M7, then a thin admin module (M8). Both experts agree. CLAUDE.md needs updating once you decide.</p></div></li><li><span class="n">2</span><div><b>Shared data model</b><p>Event ledger: events in, quarter-end snapshots built from them and frozen. Also accept a snapshot-style claims file.</p></div></li><li><span class="n">3</span><div><b>Template file format</b><p>A folder of CSV files.</p></div></li><li><span class="n">4</span><div><b>Insurer profile and start of history</b><p>Mature insurer, about 40k policies a year, plus an opening load of older claims liabilities. Must be squared with decision 13 (opening balances).</p></div></li><li><span class="n">5</span><div><b>Expense and FX inputs</b><p>Attributable expenses per line, non-attributable per entity; quarter-end and average FX rates.</p></div></li><li><span class="n">6</span><div><b>Claim-cost detail</b><p>Capture indemnity, ALAE, ULAE data, salvage/subrogation, bodily injury vs property damage, catastrophe code.</p></div></li><li><span class="n">7</span><div><b>Reinsurance treaty terms</b><p>Quota share on a losses-occurring basis (cover ≤ 1 year, PAA-eligible); XoL layers and reinstatements on motor TPL.</p></div></li><li><span class="n">8</span><div><b>Premium receivable</b><p>Sub-account ICL_LRC_DUE inside insurance contract balances. IFRS 17 expert still to confirm LRC is unchanged. Could wait until M5a.</p></div></li></ul>
+<h2 id="attention">Where the experts differ, or something needs your eye</h2>
+<ul class="att"><li><b>Opening balances vs insurer profile</b> The IFRS 17 expert wants a mature insurer with a legacy claims load; the accounting expert wants balances built from inception because plugged openings worry auditors. A start-of-history / transition date reconciles them (decisions 4 and 13).</li><li><b>FX presentation</b> Accounting: a separate FX line, can wait until after the first demo. IFRS 17: FX inside insurance finance income/expense as a separate line, needed for M3.</li><li><b>Premium receivable timing</b> Accounting puts it before M1; M1 captures “premium due” events either way, so the posting choice could wait until M5a.</li><li><b>Claims layout changed</b> The earlier suggestion was one claims row per quarter-end. Both experts now prefer event-level input with snapshots built from events.</li><li><b>Corrections in the open period</b> Fine for estimate changes and immaterial errors; material prior-period errors need restated comparatives (IAS 8). Accounting expert to confirm the effect on disclosures.</li><li><b>RA on reinsurance held</b> “Gross RA × ceded share” works for quota share, not for excess of loss. IFRS 17 expert to confirm the XoL method.</li><li><b>Controlling test “ISR 110”</b> Holds only if all 220 of expenses are attributable; under D13 non-attributable costs sit outside the ISR, so KPI labels need care.</li><li><b>Charter wording</b> Your goal adds TB / P&amp;L / balance sheet, which CLAUDE.md does not list among its seven outputs. Transition paragraph references (C18–C19) to be checked before logging.</li></ul>
+<h2 id="2-milestones">2. Milestones</h2>
+<p>Five phases. The numbers M1–M7 are the ones from the charter; M5 is split in two (5a, 5b)
+because it is the largest step; M8 is new and depends on decision 1.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Milestone</th>
+<th>Phase</th>
+<th>Size</th>
+<th>Depends on</th>
+<th>Status</th>
+<th>Evidence</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Excel prototype (10 policies, PAA → journals → P&amp;L)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>done</td>
+<td>Prototype workbook and its check script (<code>prototype/</code>): 21 checks pass in all scenarios, re-run 2026-12-13; commit a71de14</td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Data model, event ledger, synthetic generator, ingestion + validation report</td>
+<td>A Foundation</td>
+<td>L</td>
+<td>decisions 1–8</td>
+<td>not started</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reserving: triangles, chain ladder, BF, bootstrap</td>
+<td>B Actuarial core</td>
+<td>M</td>
+<td>M1</td>
+<td>not started</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PAA: LRC, revenue, LIC with discounting, risk adjustment, IFIE/OCI</td>
+<td>B Actuarial core</td>
+<td>L</td>
+<td>M2</td>
+<td>not started (logic prototyped)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Onerous test, loss component, reinsurance held (incl. its postings)</td>
+<td>B Actuarial core</td>
+<td>L</td>
+<td>M3</td>
+<td>not started</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>5a</td>
+<td>Posting engine, period control, carry-forward, TB / P&amp;L / balance sheet, export</td>
+<td>C Finance</td>
+<td>L</td>
+<td>M3, M4</td>
+<td>not started (prototyped)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>5b</td>
+<td>FX and IFRS 17 disclosure tables</td>
+<td>C Finance</td>
+<td>M</td>
+<td>M5a</td>
+<td>not started</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Controlling pack, actuarial report, Streamlit dashboard</td>
+<td>D Management &amp; audit</td>
+<td>M</td>
+<td>M5a</td>
+<td>not started</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reconciliations, close calendar + release gate, audit pack, end-to-end CLI</td>
+<td>D Management &amp; audit</td>
+<td>M</td>
+<td>M5–M6</td>
+<td>not started</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Premium &amp; claims admin module (thin: data capture, not a certified book of record)</td>
+<td>E Front end</td>
+<td>M–L</td>
+<td>M7, <strong>decision 1 = (c) or (a)</strong></td>
+<td>not started</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sizes are the experts' rough estimates (S/M/L), not dates. No calendar dates are set.</p>
+<h3 id="what-each-milestone-delivers-and-how-we-">What each milestone delivers and how we check it by hand</h3>
+<p>Module numbers: 1–15 = ifrs17-expert, F1–F12 = insurance-accounting-expert.</p>
+<p><strong>M1 – Foundation</strong> (modules 1, 2, F1)
+- Delivers: versioned policies; premium, commission, claim and payment events with
+  effective and booking date; quarter-end snapshots built from events and then frozen;
+  treaty, curve and FX-rate inputs; validation report; synthetic generator (frequency–
+  severity, reporting delays, bodily-injury tail, earthquake event, EUR share,
+  cancellations, instalments, QS/XoL, plus injected exceptions such as unmatched receipts,
+  late cancellations, overdue instalments).
+- Checks: every template row becomes exactly one event, counts and totals reconcile;
+  snapshots rebuilt from events tie to the template; same seed → same SHA-256 of every
+  file; chain ladder on the generated data recovers the generator's "true" ultimates
+  within a tolerance.</p>
+<p><strong>M2 – Reserving</strong> (modules 3, 4, 5)
+- Delivers: paid / incurred / count triangles (accident quarter × development quarter,
+  plus annual, at fixed FX); chain ladder, BF, tail factor, method per line; ODP bootstrap.
+- Checks: 3-claim triangle built by hand. Chain ladder 3×3 cumulative paid
+  [100, 150, 165 / 110, 165 / 120] → factors <strong>1.5</strong> and <strong>1.1</strong>, unpaid <strong>94.50</strong>.
+  Bootstrap mean ≈ chain-ladder unpaid; reruns identical (fixed seed).</p>
+<p><strong>M3 – PAA measurement</strong> (modules 6, 7, 8, 9, 12)
+- Delivers: payout pattern and discounting (curve per currency, rate locked per accident
+  quarter, 17.59(b) test); risk adjustment from the bootstrap; LRC / revenue / IACF for
+  many cohorts; LIC roll-forward (current vs past service, unwind, rate change, ULAE, FX);
+  IFIE with the OCI option.
+- Checks: 100 paid at t = 1 and 100 at t = 2, flat 4% → PV <strong>188.61</strong>; open + incurred +
+  unwind − paid = close; rate shift over 2 quarters → P&amp;L at locked-in rate, difference
+  in OCI. Prototype regression (prototype assumptions): revenue <strong>3.6m / 5.46m / 7.59m /
+  8.05m</strong> (Q1–Q4), TPL PV <strong>6,234,871</strong>, RA <strong>752,644</strong>; RA formula of the prototype as test
+  oracle.</p>
+<p><strong>M4 – Onerous test and reinsurance held</strong> (modules 10, 11, F9)
+- Delivers: onerous test and loss component; reinsurance held (QS, XoL, loss-recovery
+  component, non-performance, reinstatements); separate reinsurance asset accounts
+  (1500/2500) and settlement balances.
+- Checks: prototype ELR 85% → loss component <strong>148,292</strong>; one property policy under a 50%
+  QS; one TPL claim through an XoL layer.</p>
+<p><strong>M5a – Ledger and statements</strong> (module 13, F2, F3, F4, F6, F7)
+- Delivers: chart-of-accounts and mapping loader; movement-based posting engine into the
+  engine's own GL; period lock, corrections in the open period, year-end close to
+  retained earnings 3100, opening-TB control; quarter-to-quarter carry-forward (closing
+  Q(n) = opening Q(n+1), locked) and transition; TB, P&amp;L, balance sheet from CoA report
+  lines; CSV/Excel export (non-zero lines, summary sheet with control totals).
+- Checks: an unmapped, duplicate or unknown key fails the run (no suspense account);
+  re-run gives a byte-identical export; one policy, premium 1,200 → Q1 revenue <strong>295.89</strong>
+  (pro rata by days); FY profit <strong>300</strong> lands in 3100 and the FY2028 opening P&amp;L accounts
+  are zero.</p>
+<p><strong>M5b – FX and disclosures</strong> (F8, module 14)
+- Delivers: IAS 21 / 17.30 retranslation at closing rate; 17.100 / 103 / 105
+  reconciliations for issued and held; 17.117–120; 17.128 sensitivity; 17.130 claims
+  development gross and net (undiscounted, reconciled to the LIC).
+- Checks: EUR 1,000 LRC at rate 100, closing rate 98 → FX gain <strong>2,000</strong> (Dr LRC, Cr FX);
+  roll-forwards tie to the balance sheet.</p>
+<p><strong>M6 – Controlling</strong> (F10, F11, module 15, dashboard)
+- Delivers: expense allocation (controlling only, never the GL); plan vs actual by line
+  and quarter, variance table, KPIs; actuarial report (actual vs expected, IBNR movement);
+  Streamlit dashboard.
+- Checks: overhead 300 allocated by revenue 600/300/100 → <strong>180 / 90 / 30</strong>; revenue 1,100,
+  claims 770, expenses 220 → LR <strong>70%</strong>, ER <strong>20%</strong>, CR <strong>90%</strong>, ISR <strong>110</strong>; actuarial
+  report movements tie.</p>
+<p><strong>M7 – Close and audit pack</strong> (F5, F12, audit pack, CLI)
+- Delivers: sub-ledger-to-GL reconciliation; close checklist; journals released only when
+  all checks pass; sign-off fields; run manifest (run id, git hash, parameters, SHA-256 of
+  inputs, row counts, control totals, outputs); <code>close run --quarter &lt;YYYYQn&gt;</code>.
+- Checks: the 21 prototype checks, plus clearing account = 0, event ledger cash = GL
+  cash, opening TB = prior closing TB; premiums in template = premiums in results.</p>
+<p><strong>M8 – Thin admin module</strong> (only if decision 1 = (c) or (a))
+- Delivers: simple screens or forms to capture policies, premiums and claims, writing the
+  same events into the same event ledger.
+- Checks: a policy and a claim captured in the module give the same results as the same
+  data loaded through the template. Detailed plan to be drafted when M7 is done.</p>
+<h2 id="3-current-focus-and-next-actions">3. Current focus and next actions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Decide the first batch of decisions (section 4A, decisions 1–8)</td>
+<td>user</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Brief on any first-batch decision you want explained (see "Briefs" column)</td>
+<td>ifrs17-expert / insurance-accounting-expert</td>
+</tr>
+<tr>
+<td>3</td>
+<td>If decision 1 changes scope: update the charter (<code>CLAUDE.md</code>) and the ideas-for-later list (<code>docs/LATER.md</code>); log decisions in the decision log (<code>docs/DECISIONS.md</code>)</td>
+<td>main session</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Draft the detailed M1 plan for your OK</td>
+<td>project-manager</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Start M1 only after your OK</td>
+<td>main session</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-decisions-waiting-for-the-user">4. Decisions waiting for the user</h2>
+<p>Nothing below is decided. "Covers" names the older items this replaces: D = DRAFT rows in
+the decision log, Q = <code>Open_Questions</code> sheet of the prototype.</p>
+<h3 id="4a-first-batch-needed-before-m1-can-star">4A. First batch – needed before M1 can start</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Options → experts' recommendation</th>
+<th>Briefs</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>SCOPE CHANGE: premium &amp; claims system.</strong> The charter lists the policy &amp; claims admin module as "Later (NOT in this PoC)" and "policy admin UI" as out of scope; your new goal includes it</td>
+<td>(a) admin module only; (b) template import only; (c) template + event ledger first, end-to-end close through M7, then a thin admin module (M8) writing into the same event ledger → <strong>both experts independently: (c)</strong>. Admin module = data capture, not a certified book of record. Charter must be updated once you decide</td>
+<td>both</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shared data model</td>
+<td>Event ledger (events in, snapshots built from them and frozen) vs posting straight from template tables → <strong>both: event ledger</strong>; also accept a snapshot-style claims template for clients who only have snapshots</td>
+<td>both</td>
+<td>Old #2 (claim snapshot per quarter-end)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Template file format</td>
+<td>Folder of CSV files vs one Excel workbook → <strong>CSV folder</strong></td>
+<td>main session</td>
+<td>Old #1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Insurer profile, size, start of history</td>
+<td>Start-up vs mature; volume → ifrs17-expert: <strong>mature, about 40k policies a year, plus an opening load of the legacy LIC</strong> (accident years before the data starts). See decision 13: accounting wants balances built from inception, so the two must be reconciled</td>
+<td>ifrs17-expert</td>
+<td>Old #3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Expense and FX-rate inputs in the template</td>
+<td>→ <strong>attributable expenses per line; non-attributable per entity; quarter-end and average FX rates</strong> (both agree)</td>
+<td>insurance-accounting-expert</td>
+<td>Old #4, D13, Q16</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Claim-cost detail to capture</td>
+<td>→ <strong>capture indemnity, ALAE, ULAE data, salvage/subrogation</strong>, BI vs PD, cat-event code. (Whether ULAE goes into the LIC is decision 12)</td>
+<td>ifrs17-expert</td>
+<td>D12 (data part)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reinsurance treaty terms in the template</td>
+<td>→ <strong>QS on a losses-occurring basis</strong> (cover ≤ 1 year, PAA-eligible); XoL layers and reinstatements on motor TPL</td>
+<td>ifrs17-expert</td>
+<td>Q23</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Premium receivable</td>
+<td>(i) inside the LRC, no account; (ii) GL sub-account ICL_LRC_DUE shown within insurance contract balances; (iii) separate receivable → accounting: <strong>(ii)</strong>. <strong>ifrs17-expert must still confirm the LRC amount is unchanged.</strong> M1 captures "premium due" events either way, so this could also wait until M5a</td>
+<td>both</td>
+<td>D4, Q15</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4b-later-decisions-ranked-by-the-milesto">4B. Later decisions – ranked by the milestone they block</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Options → experts' recommendation</th>
+<th>Blocks</th>
+<th>Briefs</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>Reserving set-up</td>
+<td>Triangle granularity, method per line, BF prior, TPL tail → <strong>quarterly triangles; chain ladder for OD and property; BF for recent TPL years</strong></td>
+<td>M2</td>
+<td>ifrs17-expert</td>
+<td>D5, Q6</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Bootstrap set-up</td>
+<td>Gross/net, paid/incurred, simulations, discounted → <strong>gross, paid, 10k simulations, discounted</strong>; RA on reinsurance held = gross RA × ceded share (17.64)</td>
+<td>M2, M3</td>
+<td>ifrs17-expert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Risk adjustment</td>
+<td>Percentile, diversification, allocation, 17.81 split → <strong>75%, no diversification, allocate in proportion to PV, no 17.81 split</strong></td>
+<td>M3</td>
+<td>ifrs17-expert</td>
+<td>D7, Q8, Q9</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Discounting and ULAE</td>
+<td>Curve, illiquidity premium, lines; ULAE in LIC → <strong>risk-free curve per currency, no illiquidity premium, discount TPL only after the 17.59(b) test; include ULAE in the LIC</strong></td>
+<td>M3</td>
+<td>ifrs17-expert</td>
+<td>D6, D12, Q7, Q12, Q17</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Opening balances</td>
+<td>Build from inception vs load an opening TB → accounting: <strong>both</strong> (inception for the demo, load for real clients). Ties to decision 4 and the transition date</td>
+<td>M3, M5a, M7</td>
+<td>both</td>
+<td>–</td>
+</tr>
+<tr>
+<td>14</td>
+<td>IACF, year-to-date view, OCI</td>
+<td>→ <strong>defer IACF; year-to-date view (B137); OCI off but store locked-in rates</strong></td>
+<td>M3</td>
+<td>ifrs17-expert</td>
+<td>D2, D8, Q2, Q10</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Premium-side details</td>
+<td>Revenue pattern; overdue instalments; cancellation refund and timing → prototype defaults: <strong>pro rata by days; overdue still expected; pro-rata refund in the cancellation-date quarter, no clawback</strong></td>
+<td>M3</td>
+<td>ifrs17-expert</td>
+<td>D3, Q3, Q4, Q5, Q18</td>
+</tr>
+<tr>
+<td>16</td>
+<td>FX policy</td>
+<td>Rate type and where FX on insurance balances is shown. <strong>Experts differ in wording and timing:</strong> accounting: separate FX line, can wait until after the first demo; ifrs17-expert: retranslate at closing rate, FX in IFIE as a separate line, blocks M3</td>
+<td>M3, M5b</td>
+<td>both</td>
+<td>D11, Q13</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Groups and onerous test</td>
+<td>→ <strong>keep D1 (one group per line and cohort) and D9 (indicator + loss component recomputed each quarter), disclosed as simplifications</strong></td>
+<td>M4</td>
+<td>ifrs17-expert</td>
+<td>D1, D9, Q1, Q11</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Reinsurer settlement balances</td>
+<td>Inside the reinsurance asset vs separate → <strong>inside, sub-account per treaty</strong></td>
+<td>M4</td>
+<td>insurance-accounting-expert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Posting design</td>
+<td>Full posting vs adjustment layer on the client's ledger → <strong>full posting; cash via a clearing account for clients, bank for the demo</strong></td>
+<td>M5a</td>
+<td>insurance-accounting-expert</td>
+<td>D10, D14, Q14</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Year-end close and corrections</td>
+<td>→ <strong>engine posts year-end close to 3100 with opening-TB control; closed periods never reopened, corrections posted in the open period</strong></td>
+<td>M5a, M7</td>
+<td>insurance-accounting-expert</td>
+<td>Q20</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Chart of accounts and minor settings</td>
+<td>Generic CoA vs client mapping CSV; share capital; rounding → <strong>generic CoA plus mapping CSV; keep D15 rounding</strong></td>
+<td>M5a</td>
+<td>insurance-accounting-expert</td>
+<td>D15, Q21, Q22</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Controlling definitions</td>
+<td>Loss ratio on IFRS 17 revenue or on GWP; plan granularity; allocation key → <strong>show both ratios, clearly labelled; allocate by revenue</strong></td>
+<td>M6</td>
+<td>insurance-accounting-expert</td>
+<td>–</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Admin module content</td>
+<td>Which screens, which events, which checks</td>
+<td>M8</td>
+<td>both</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-risks">5. Risks</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open decisions stall milestones</td>
+<td>medium</td>
+<td>high</td>
+<td>First batch only before M1; rest ranked by milestone</td>
+<td>user / project-manager</td>
+</tr>
+<tr>
+<td>Scope creep: admin module built early delays the close engine</td>
+<td>medium</td>
+<td>high</td>
+<td>Decision 1 option (c): admin module only after M7</td>
+<td>project-manager</td>
+</tr>
+<tr>
+<td>Generator and engine share assumptions, so chain ladder looks perfect (circularity)</td>
+<td>high</td>
+<td>high</td>
+<td>Generator uses different mechanics: claims inflation, a year of reserve strengthening, earthquake, large BI losses</td>
+<td>main session / ifrs17-expert</td>
+</tr>
+<tr>
+<td>Synthetic data too clean: controls never catch anything</td>
+<td>high</td>
+<td>medium</td>
+<td>Inject exceptions: unmatched receipts, late cancellations, overdue instalments</td>
+<td>main session</td>
+</tr>
+<tr>
+<td>Bootstrap unstable on thin triangles (negative increments), RA jumps between quarters</td>
+<td>medium</td>
+<td>medium</td>
+<td>Documented fallback and a stability check</td>
+<td>ifrs17-expert</td>
+</tr>
+<tr>
+<td>Re-running a closed quarter changes its numbers</td>
+<td>medium</td>
+<td>high</td>
+<td>Frozen snapshots, locked closes, byte-identical re-runs</td>
+<td>main session</td>
+</tr>
+<tr>
+<td>17.130 claims development needs prior estimates</td>
+<td>high (if ignored)</td>
+<td>medium</td>
+<td>Store year-end ultimates from the first run on</td>
+<td>main session</td>
+</tr>
+<tr>
+<td>Cash double counted against the client's own ledger</td>
+<td>medium</td>
+<td>high</td>
+<td>Clearing account with a zero-balance check</td>
+<td>insurance-accounting-expert</td>
+</tr>
+<tr>
+<td>Opening balances look plugged</td>
+<td>medium</td>
+<td>high</td>
+<td>Build them from inception for the demo; reconcile decisions 4 and 13</td>
+<td>both experts</td>
+</tr>
+<tr>
+<td>No correction / period-lock story (first thing an auditor tests)</td>
+<td>medium</td>
+<td>high</td>
+<td>Period lock and correction rule in M5a</td>
+<td>insurance-accounting-expert</td>
+</tr>
+<tr>
+<td>Admin module seen as book of record without IT general controls (access, segregation of duties)</td>
+<td>medium</td>
+<td>high</td>
+<td>Present it as data capture only; full controls in later list</td>
+<td>project-manager</td>
+</tr>
+<tr>
+<td>Local statutory and tax accounts not produced (requirements not verified)</td>
+<td>high</td>
+<td>medium</td>
+<td>Say so openly in the demo; local bridge in the later list</td>
+<td>project-manager</td>
+</tr>
+<tr>
+<td>KPI confusion: GWP-based vs IFRS 17-based ratios</td>
+<td>medium</td>
+<td>medium</td>
+<td>Show both, clearly labelled</td>
+<td>insurance-accounting-expert</td>
+</tr>
+<tr>
+<td>Reinsurance missing from the GL in the demo</td>
+<td>low (now in M4)</td>
+<td>medium</td>
+<td>Reinsurance postings built with M4</td>
+<td>main session</td>
+</tr>
+<tr>
+<td>Model governance: the insurer's actuary owns the numbers, auditors ask for documentation</td>
+<td>medium</td>
+<td>medium</td>
+<td>Methodology in the decision log; model documentation and validation pack (backlog)</td>
+<td>ifrs17-expert</td>
+</tr>
+<tr>
+<td>Simplifications (ULAE, RA method, onerous allocation) challenged at demo time</td>
+<td>medium</td>
+<td>medium</td>
+<td>Show them as disclosed simplifications</td>
+<td>project-manager</td>
+</tr>
+<tr>
+<td>Work lost in the temporary cloud workspace</td>
+<td>low</td>
+<td>high</td>
+<td>Commit and push at the end of each step</td>
+<td>main session</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-backlog-not-in-this-plan">6. Backlog (not in this plan)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model documentation and validation pack (candidate for M7 in a light form)</td>
+<td>ifrs17-expert, 2026-12-13</td>
+</tr>
+<tr>
+<td>Opening-TB load ("migration journal") for onboarding real clients, if decision 13 = both</td>
+<td>insurance-accounting-expert, 2026-12-13</td>
+</tr>
+<tr>
+<td>Cancellation true-up in the quarter the cancellation is processed (late notification)</td>
+<td>IFRS 17 review, 2026-12-12</td>
+</tr>
+<tr>
+<td>Local GAAP / tax bridge (already in the later list)</td>
+<td>insurance-accounting-expert, 2026-12-13</td>
+</tr>
+<tr>
+<td>Full admin module with user access controls; Solvency II feed from the event ledger</td>
+<td>insurance-accounting-expert, 2026-12-13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Moved from the backlog into milestones on 2026-12-13: zero journal lines (M5a), discount
+curve by currency (M3), currency dimension and FX postings (M5b), year-end close and
+opening-TB control (M5a).</p>
+<h2 id="7-change-log">7. Change log</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-13</td>
+<td>Plan created from the state after the Excel prototype (commit a71de14)</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>Plan rewritten as the finance engine plan from both expert inputs: event ledger, merged milestones (M5 split into 5a/5b, new conditional M8), 23 merged decisions with a first batch of 8 (scope change = decision 1, open), merged risk list, backlog cleaned up</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer>Source: docs/PROJECT_PLAN.md in the IFRS17 repository (commit after 6e69e91). Synthetic project; no client data.</footer>
+</body></html>
