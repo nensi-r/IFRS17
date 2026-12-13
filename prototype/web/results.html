@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFRS 17 prototype FY2027</title>
+<meta name="claude:search" content="Results page for an Excel prototype of an IFRS 17 Premium Allocation Approach quarterly close for a fictional non-life insurer, built on 10 synthetic policies. Shows the FY2027 profit and loss by quarter and line of business, the balance sheet, quarter-four journal entries, the policy data, 21 control checks and the open methodology questions, with a button to download the formula-driven Excel workbook. Deep navy page with sky-blue bars, like a financial annual report summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--band:#0f2f52;--line:#24496f;--ink:#fff;--mute:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+main>section{padding:40px 16px;border-top:1px solid var(--line)}
+.w{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:8px 0 20px}
+h2{font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.tag{color:var(--mute);font-size:14px;margin:0}
+.hero{background:var(--bg);padding:36px 16px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 24px}
+.kpi{background:var(--band);padding:14px 16px;border-radius:6px}
+.kpi b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.ok b{color:var(--sky)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chart .q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 14px}
+.chart .q>b{font-weight:600}
+.bar{height:22px;border-radius:3px;margin:3px 0;position:relative}
+.bar i{position:absolute;inset-inline-start:calc(100% + 8px);top:0;font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;line-height:22px}
+.rev{background:var(--sky)}.ise{background:#5f86ad}.isr{background:var(--pink)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:4px 0 0 54px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+.dl{background:var(--band);border-radius:6px;padding:20px}
+.dl h3{margin:0 0 6px;font-size:20px}
+.dl p{color:var(--mute);margin:0 0 14px;font-size:15px}
+button{font:inherit;font-weight:600;background:var(--pink);color:#0a2540;border:0;border-radius:6px;padding:12px 20px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button[disabled]{opacity:.6;cursor:default}
+#msg{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.4em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:s}
+.steps div{background:var(--band);border-radius:6px;padding:14px;border-top:3px solid var(--sky)}
+.steps b{display:block}.steps span{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:18px;padding:12px 16px;background:var(--band);white-space:nowrap}
+nav a{color:var(--sky);text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--mute);font-weight:600;font-size:14px}
+tr.b td{font-weight:700;border-top:1px solid var(--mute)}
+tr.s td:first-child{padding-inline-start:24px;color:#d7e5f2}
+tr.h td{color:var(--sky);font-weight:600;padding-top:16px}
+td.neg{color:#ffb3c6}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px}
+.checks div{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:8px;background:var(--band);padding:10px 12px;border-radius:6px;font-size:14px;align-items:start}
+.checks .r{color:var(--sky);font-weight:700;text-align:right}.checks .r.f{color:var(--pink)}
+.qs{display:grid;gap:10px;counter-reset:q}
+.qs div{background:var(--band);border-radius:6px;padding:14px 16px;border-inline-start:3px solid var(--pink)}
+.qs b{display:block;margin:0 0 4px}
+.qs p{margin:2px 0;font-size:15px;color:#d7e5f2}.qs p span{color:var(--mute)}
+details{background:var(--band);border-radius:6px;padding:12px 16px;margin-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--sky);min-height:28px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <p class="tag">IFRS 17 managed close · Excel prototype · Premium Allocation Approach · fictional insurer DEMO-INS, synthetic data</p>
+  <h1>FY2027 closes at ALL 6.2m profit on ALL 24.7m insurance revenue – all 21 control checks pass</h1>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div>
+      <h2 style="font-size:20px">Revenue, insurance service expenses and result by quarter (ALL m)</h2>
+      <div class="chart" id="chart"></div>
+      <div class="legend"><span style="--c:var(--sky)">Insurance revenue</span><span style="--c:#5f86ad">Insurance service expenses</span><span style="--c:var(--pink)">Insurance service result</span></div>
+    </div>
+    <div class="dl">
+      <h3>Excel workbook</h3>
+      <p>21 sheets, every figure a live formula. Change any yellow cell on Parameters (for example the IACF switch or a loss ratio) and the journals, P&amp;L and checks follow.</p>
+      <button id="get" type="button" disabled>Loading workbook…</button>
+      <p id="msg"></p>
+    </div>
+  </div>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#flow">How it works</a><a href="#pnl">P&amp;L</a><a href="#bylob">By line</a><a href="#bs">Balance sheet</a><a href="#policies">Policies</a><a href="#journals">Journals</a><a href="#checks">Checks</a><a href="#questions">Open questions</a></nav>
+<main>
+<section id="flow"><div class="w">
+  <h2>From template data to the P&amp;L in six steps</h2>
+  <p class="lead">Each step is a sheet group in the workbook. The IFRS 17 and insurance accounting agents designed the measurement and the bookkeeping, then reviewed the built workbook.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+<section id="pnl"><div class="w">
+  <h2>P&amp;L by quarter: Q1 is a loss because early TPL IBNR is heavy</h2>
+  <p class="lead">IFRS 17 presentation, built from the journals by chart-of-accounts report line. Income positive, expenses negative, ALL.</p>
+  <div class="scroll"><table id="t-pnl"></table></div>
+</div></section>
+<section id="bylob"><div class="w">
+  <h2>By line: property and motor TPL carry the result</h2>
+  <p class="lead">FY2027. Non-attributable overheads stay unallocated (B66(d)); any allocation key belongs in the controlling pack.</p>
+  <div class="scroll"><table id="t-lob"></table></div>
+</div></section>
+<section id="bs"><div class="w">
+  <h2>Balance sheet: ALL 13.5m insurance contract liabilities at year-end</h2>
+  <p class="lead">Insurance contract balances are netted per portfolio (17.78). Unpaid premium sits inside the LRC, so there is no receivable.</p>
+  <div class="scroll"><table id="t-bs"></table></div>
+</div></section>
+<section id="policies"><div class="w">
+  <h2>Ten synthetic policies, each one testing a mechanic</h2>
+  <p class="lead">Premiums are round daily rates × days of cover; EUR policies at 100 ALL/EUR. Six claims sit on top (in the workbook).</p>
+  <table class="stack" id="t-pol"></table>
+</div></section>
+<section id="journals"><div class="w">
+  <h2>Journals: one debit and one credit line per movement, line and quarter</h2>
+  <p class="lead">210 non-zero lines for the year. Q4 shown below; journal ids are deterministic so a re-run gives identical output.</p>
+  <details><summary>Show the Q4 journal lines</summary><div class="scroll"><table id="t-j"></table></div></details>
+</div></section>
+<section id="checks"><div class="w">
+  <h2>21 of 21 control checks pass</h2>
+  <p class="lead">Ledger against measurement, cash against input data, roll-forward against P&amp;L and balance sheet. Also re-run for every period and in three switch scenarios.</p>
+  <div class="checks" id="ck"></div>
+</div></section>
+<section id="questions"><div class="w">
+  <h2>23 choices are prototype defaults waiting for your decision</h2>
+  <p class="lead">Every one is a switch or parameter in the workbook and a DRAFT entry in docs/DECISIONS.md.</p>
+  <div class="qs" id="qs"></div>
+  <p class="note">All data is synthetic and the insurer is fictional.</p>
+</div></section>
+</main>
+<script id="data" type="application/json">{"pl": [{"l": "Insurance revenue", "sub": false, "bold": true, "q": [3600000, 5460000, 7590000, 8050000, 24700000], "ln": [12810000, 3730000, 8160000, 0, 24700000]}, {"l": "Incurred claims – current service (incl. risk adjustment)", "sub": true, "bold": false, "q": [-2749517, -1427092, -4006003, -3188756, -11371367], "ln": [-7694170, -747497, -2929700, 0, -11371367]}, {"l": "Other directly attributable expenses", "sub": true, "bold": false, "q": [-400000, -400000, -400000, -400000, -1600000], "ln": [-800000, -320000, -480000, 0, -1600000]}, {"l": "Changes relating to past service (incurred claims)", "sub": true, "bold": false, "q": [0, 0, 0, 0, 0], "ln": [0, 0, 0, 0, 0]}, {"l": "Insurance acquisition cash flows (amortised / expensed)", "sub": true, "bold": false, "q": [-540000, -1187000, -1104000, -1196000, -4027000], "ln": [-1281000, -1114000, -1632000, 0, -4027000]}, {"l": "Losses and reversals of losses on onerous contracts", "sub": true, "bold": false, "q": [0, 0, 0, 0, 0], "ln": [0, 0, 0, 0, 0]}, {"l": "Insurance service expenses", "sub": false, "bold": true, "q": [-3689517, -3014092, -5510003, -4784756, -16998367], "ln": [-9775170, -2181497, -5041700, 0, -16998367]}, {"l": "INSURANCE SERVICE RESULT", "sub": false, "bold": true, "q": [-89517, 2445908, 2079997, 3265244, 7701633], "ln": [3034830, 1548503, 3118300, 0, 7701633]}, {"l": "Net expense from reinsurance contracts held", "sub": false, "bold": false, "q": [0, 0, 0, 0, 0], "ln": [0, 0, 0, 0, 0]}, {"l": "Insurance service result after reinsurance", "sub": false, "bold": true, "q": [-89517, 2445908, 2079997, 3265244, 7701633], "ln": [3034830, 1548503, 3118300, 0, 7701633]}, {"l": "Investment income", "sub": false, "bold": false, "q": [0, 0, 0, 0, 0], "ln": [0, 0, 0, 0, 0]}, {"l": "Insurance finance expenses", "sub": false, "bold": false, "q": [0, -18393, -24978, -49974, -93345], "ln": [-93345, 0, 0, 0, -93345]}, {"l": "Net insurance financial result", "sub": false, "bold": true, "q": [0, -18393, -24978, -49974, -93345], "ln": [-93345, 0, 0, 0, -93345]}, {"l": "Other operating expenses (non-attributable)", "sub": false, "bold": false, "q": [-350000, -350000, -350000, -350000, -1400000], "ln": [0, 0, 0, -1400000, -1400000]}, {"l": "PROFIT BEFORE TAX", "sub": false, "bold": true, "q": [-439517, 2077515, 1705019, 2865270, 6208288], "ln": [2941485, 1548503, 3118300, -1400000, 6208288]}], "bs": [{"l": "Net insurance contract balance by portfolio (liability +, asset -)", "h": true, "bold": true, "v": [null, null, null, null]}, {"l": "motor_tpl", "h": false, "bold": false, "v": [7042016, 5882937, 10855986, 9348515]}, {"l": "motor_own_damage", "h": false, "bold": false, "v": [3666636, 898167, 382076, 1213497]}, {"l": "property", "h": false, "bold": false, "v": [1390866, 1467898, 4307921, 2897700]}, {"l": "ASSETS", "h": true, "bold": true, "v": [null, null, null, null]}, {"l": "Cash and cash equivalents", "h": false, "bold": false, "v": [61660000, 59887000, 68889000, 69668000]}, {"l": "Insurance contract assets", "h": false, "bold": false, "v": [0, 0, 0, 0]}, {"l": "Total assets", "h": false, "bold": true, "v": [61660000, 59887000, 68889000, 69668000]}, {"l": "LIABILITIES", "h": true, "bold": true, "v": [null, null, null, null]}, {"l": "Insurance contract liabilities", "h": false, "bold": false, "v": [12099517, 8249002, 15545983, 13459712]}, {"l": "Total liabilities", "h": false, "bold": true, "v": [12099517, 8249002, 15545983, 13459712]}, {"l": "EQUITY", "h": true, "bold": true, "v": [null, null, null, null]}, {"l": "Share capital", "h": false, "bold": false, "v": [50000000, 50000000, 50000000, 50000000]}, {"l": "Retained earnings (brought forward)", "h": false, "bold": false, "v": [0, 0, 0, 0]}, {"l": "Insurance finance reserve (OCI)", "h": false, "bold": false, "v": [0, 0, 0, 0]}, {"l": "Profit for the year to date", "h": false, "bold": false, "v": [-439517, 1637998, 3343017, 6208288]}, {"l": "Total equity", "h": false, "bold": true, "v": [49560483, 51637998, 53343017, 56208288]}, {"l": "Check: assets - liabilities - equity (must be 0)", "h": false, "bold": true, "v": [0, 0, 0, 0]}], "checks": [{"id": "C1", "t": "Every journal balances (debit = credit per journal_id): max abs difference", "ok": true}, {"id": "C2", "t": "Debits = credits per quarter: max abs difference", "ok": true}, {"id": "C3", "t": "Trial balance sums to zero at every quarter-end: max abs total", "ok": true}, {"id": "C4", "t": "Every posting key maps to exactly one GL account: journal lines without a unique mapping", "ok": true}, {"id": "C5", "t": "Every journal account exists exactly once in the chart of accounts: lines failing", "ok": true}, {"id": "C6", "t": "GL movement on insurance contract accounts per movement, line and quarter = measurement movement (GL_vs_Measurement block 1)", "ok": true}, {"id": "C7", "t": "GL closing balances per portfolio and component = measurement closing balances (block 2)", "ok": true}, {"id": "C8", "t": "P&L from the GL = P&L rebuilt from the measurement incl. profit before tax (block 3)", "ok": true}, {"id": "C9", "t": "Cash movement (excl. capital) = premiums received - refunds - IACF paid - claims paid - expenses, taken directly from the input sheets: max abs difference", "ok": true}, {"id": "C10", "t": "Balance sheet balances at every quarter-end: max abs difference", "ok": true}, {"id": "C11", "t": "Premium tie-out: FY revenue + unearned premium at 31.12 = written premium in the template (net of cancellations): difference", "ok": true}, {"id": "C12", "t": "Claims paid tie-out: claims paid in the GL (movement M12, FY) = paid_to_date at 31.12 in the template: difference", "ok": true}, {"id": "C13", "t": "LIC movement analysis closes on every row of Calc_LIC: max abs check value", "ok": true}, {"id": "C14", "t": "LRC roll (opening + movements) = sum of policy-level LRC, per line and quarter: max abs difference", "ok": true}, {"id": "C15", "t": "Rounding residual absorbed by current-service movements is immaterial: max abs residual", "ok": true}, {"id": "C16", "t": "Roll-forward (selected period) closes and equals measurement closing balances: max abs difference", "ok": true}, {"id": "C17", "t": "Roll-forward (selected period) ties to the P&L (insurance service result, finance expenses) and to the balance sheet (insurance contract liabilities and assets): max abs difference", "ok": true}, {"id": "C18", "t": "IACF switch consistency: no amortisation where IACF is expensed, no expensing where deferred (count of violations)", "ok": true}, {"id": "C19", "t": "No journal line with a negative amount or with both debit and credit (count)", "ok": true}, {"id": "C20", "t": "Onerous test: carrying-amount reconciliation (UPR - unamortised IACF = LRC + premium not yet received): max abs difference", "ok": true}, {"id": "C21", "t": "PAA eligibility: number of policies with coverage > 1 year (17.53(b))", "ok": true}], "qs": [{"t": "Level of aggregation", "d": "One group per line and 2027 cohort, assessed not onerous under 17.18; no 17.16 three-way split", "a": "Split into onerous / no significant possibility / remaining"}, {"t": "IACF (17.59(a))", "d": "Defer and amortise like revenue, all lines", "a": "Expense when paid (switch per line on Parameters); changes the onerous test"}, {"t": "Revenue pattern (B126)", "d": "Pro rata by days", "a": "Uneven pattern (e.g. seasonal / earthquake exposure for property)"}, {"t": "Overdue instalment P08", "d": "Still fully expected (revenue unchanged; LRC of P08 negative)", "a": "Reduce expected premium via a non-collection parameter (cuts revenue)"}, {"t": "Cancellation P05", "d": "Pro-rata refund; unamortised IACF written off in the cancellation quarter; no commission clawback", "a": "Clawback input reducing the IACF balance"}, {"t": "IBNR method", "d": "Bornhuetter-Ferguson by accident quarter with assumed ELR and % unreported", "a": "ELR minus reported with floor; chain ladder from milestone 2"}, {"t": "Discounting", "d": "motor_tpl only; flat 4% ALL; T = 2 years; locked settlement date per accident quarter; no illiquidity premium", "a": "Payment pattern from paid triangle; input yield curve; discount all lines"}, {"t": "Risk adjustment", "d": "Lognormal-CV approximation at 75% (CV 20/10/15%); no diversification", "a": "ODP bootstrap (milestone 2); entity-level RA with diversification"}, {"t": "RA disaggregation (17.81)", "d": "Not split: whole RA change in insurance service result", "a": "Split finance part into IFIE"}, {"t": "Interim reporting and past-service classification (IAS 34.28 / 17.B137) – ONE decision", "d": "Year-to-date view: past-service basis 'accident_year' (every accident of the reporting year is current service, so the quarters add up to the annual disclosure); journals still posted as discrete quarterly movements", "a": "Discrete quarters (basis 'accident_quarter': development on earlier quarters is past service; quarters do not add up to the annual classification)"}, {"t": "Onerous test & loss component release", "d": "Indicator = expected combined ratio > 100%; LC recomputed every quarter-end", "a": "Systematic allocation of FCF changes (17.49-52)"}, {"t": "Claims-handling costs (ULAE, B65)", "d": "No ULAE provision; attributable expenses expensed as paid", "a": "ULAE % of unpaid claims in the LIC"}, {"t": "FX (17.30, IAS 21)", "d": "Constant 100 ALL/EUR; journals in ALL only", "a": "Quarter-end rates, retranslation, FX account and currency dimension on journals"}, {"t": "Posting design", "d": "Full posting incl. cash (posting key CASH_SETTLEMENT -> bank 1000), movement-based, quarter-end posting date, portfolio x cohort granularity", "a": "Adjustment layer on the client's own ledger; balance true-up; reversing entries"}, {"t": "Premium receivable", "d": "None: unpaid premium sits inside the LRC (17.55)", "a": "Separate receivable account (local GAAP bridge, later)"}, {"t": "Expense input", "d": "New input sheet: attributable expenses per line and quarter; non-attributable expenses at entity level ('unallocated', not allocated to portfolios in the GL)", "a": "Add to the standard template in milestone 1; allocation key for controlling"}, {"t": "Discount curve by currency (17.36)", "d": "ALL rate for all discounted claims (only motor_tpl, all ALL)", "a": "Curve chosen by the currency of the cash flows"}, {"t": "Cancellation true-up timing", "d": "Booked in the quarter of the cancellation date", "a": "Quarter in which the cancellation is processed (late notification)"}, {"t": "Zero journal lines", "d": "Kept in the grid (stable layout); filter non-zero = 1 for the export", "a": "Export only non-zero lines (most accounting systems reject zero lines)"}, {"t": "Year-end close", "d": "No closing entry to retained earnings (the client's ledger usually closes the year)", "a": "Engine posts the closing entry; FY2028 opening TB must bring P&L into 3100"}, {"t": "Chart of accounts", "d": "Generic fictional numbering 1000-7000", "a": "Client-specific mapping CSV"}, {"t": "Share capital", "d": "ALL 50m paid in on 01.01.2027", "a": "Any amount"}, {"t": "Reinsurance", "d": "None in v1", "a": "Property quota share and motor TPL excess of loss in v2"}], "jl": [{"id": "JE-2027Q4-M01-MTPL-C2027", "m": "Premiums received", "a": 1000, "n": "Bank / cash settlement", "lob": "motor_tpl", "d": 915000, "c": 0}, {"id": "JE-2027Q4-M01-MTPL-C2027", "m": "Premiums received", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "motor_tpl", "d": 0, "c": 915000}, {"id": "JE-2027Q4-M01-MOD-C2027", "m": "Premiums received", "a": 1000, "n": "Bank / cash settlement", "lob": "motor_own_damage", "d": 1830000, "c": 0}, {"id": "JE-2027Q4-M01-MOD-C2027", "m": "Premiums received", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "motor_own_damage", "d": 0, "c": 1830000}, {"id": "JE-2027Q4-M03-MOD-C2027", "m": "IACF paid", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "motor_own_damage", "d": 366000, "c": 0}, {"id": "JE-2027Q4-M03-MOD-C2027", "m": "IACF paid", "a": 1000, "n": "Bank / cash settlement", "lob": "motor_own_damage", "d": 0, "c": 366000}, {"id": "JE-2027Q4-M04-MTPL-C2027", "m": "IACF amortisation", "a": 5140, "n": "ISE – IACF amortisation", "lob": "motor_tpl", "d": 414000, "c": 0}, {"id": "JE-2027Q4-M04-MTPL-C2027", "m": "IACF amortisation", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "motor_tpl", "d": 0, "c": 414000}, {"id": "JE-2027Q4-M04-MOD-C2027", "m": "IACF amortisation", "a": 5140, "n": "ISE – IACF amortisation", "lob": "motor_own_damage", "d": 165600, "c": 0}, {"id": "JE-2027Q4-M04-MOD-C2027", "m": "IACF amortisation", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "motor_own_damage", "d": 0, "c": 165600}, {"id": "JE-2027Q4-M04-PROP-C2027", "m": "IACF amortisation", "a": 5140, "n": "ISE – IACF amortisation", "lob": "property", "d": 616400, "c": 0}, {"id": "JE-2027Q4-M04-PROP-C2027", "m": "IACF amortisation", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "property", "d": 0, "c": 616400}, {"id": "JE-2027Q4-M05-MTPL-C2027", "m": "Insurance revenue", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "motor_tpl", "d": 4140000, "c": 0}, {"id": "JE-2027Q4-M05-MTPL-C2027", "m": "Insurance revenue", "a": 4000, "n": "Insurance revenue", "lob": "motor_tpl", "d": 0, "c": 4140000}, {"id": "JE-2027Q4-M05-MOD-C2027", "m": "Insurance revenue", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "motor_own_damage", "d": 828000, "c": 0}, {"id": "JE-2027Q4-M05-MOD-C2027", "m": "Insurance revenue", "a": 4000, "n": "Insurance revenue", "lob": "motor_own_damage", "d": 0, "c": 828000}, {"id": "JE-2027Q4-M05-PROP-C2027", "m": "Insurance revenue", "a": 2110, "n": "ICL – LRC excl. loss component", "lob": "property", "d": 3082000, "c": 0}, {"id": "JE-2027Q4-M05-PROP-C2027", "m": "Insurance revenue", "a": 4000, "n": "Insurance revenue", "lob": "property", "d": 0, "c": 3082000}, {"id": "JE-2027Q4-M08-MTPL-C2027", "m": "Incurred claims – current service (PV)", "a": 5100, "n": "ISE – incurred claims, current service (PV)", "lob": "motor_tpl", "d": 1413148.38, "c": 0}, {"id": "JE-2027Q4-M08-MTPL-C2027", "m": "Incurred claims – current service (PV)", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_tpl", "d": 0, "c": 1413148.38}, {"id": "JE-2027Q4-M08-MOD-C2027", "m": "Incurred claims – current service (PV)", "a": 5100, "n": "ISE – incurred claims, current service (PV)", "lob": "motor_own_damage", "d": 28020, "c": 0}, {"id": "JE-2027Q4-M08-MOD-C2027", "m": "Incurred claims – current service (PV)", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_own_damage", "d": 0, "c": 28020}, {"id": "JE-2027Q4-M08-PROP-C2027", "m": "Incurred claims – current service (PV)", "a": 5100, "n": "ISE – incurred claims, current service (PV)", "lob": "property", "d": 1515040, "c": 0}, {"id": "JE-2027Q4-M08-PROP-C2027", "m": "Incurred claims – current service (PV)", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "property", "d": 0, "c": 1515040}, {"id": "JE-2027Q4-M09-MTPL-C2027", "m": "Risk adjustment – current service", "a": 5110, "n": "ISE – risk adjustment, current service", "lob": "motor_tpl", "d": 140406.58, "c": 0}, {"id": "JE-2027Q4-M09-MTPL-C2027", "m": "Risk adjustment – current service", "a": 2140, "n": "ICL – LIC risk adjustment", "lob": "motor_tpl", "d": 0, "c": 140406.58}, {"id": "JE-2027Q4-M09-MOD-C2027", "m": "Risk adjustment – current service", "a": 5110, "n": "ISE – risk adjustment, current service", "lob": "motor_own_damage", "d": 1801.35, "c": 0}, {"id": "JE-2027Q4-M09-MOD-C2027", "m": "Risk adjustment – current service", "a": 2140, "n": "ICL – LIC risk adjustment", "lob": "motor_own_damage", "d": 0, "c": 1801.35}, {"id": "JE-2027Q4-M09-PROP-C2027", "m": "Risk adjustment – current service", "a": 5110, "n": "ISE – risk adjustment, current service", "lob": "property", "d": 90339.23, "c": 0}, {"id": "JE-2027Q4-M09-PROP-C2027", "m": "Risk adjustment – current service", "a": 2140, "n": "ICL – LIC risk adjustment", "lob": "property", "d": 0, "c": 90339.23}, {"id": "JE-2027Q4-M12-MTPL-C2027", "m": "Claims paid", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_tpl", "d": 300000, "c": 0}, {"id": "JE-2027Q4-M12-MTPL-C2027", "m": "Claims paid", "a": 1000, "n": "Bank / cash settlement", "lob": "motor_tpl", "d": 0, "c": 300000}, {"id": "JE-2027Q4-M12-PROP-C2027", "m": "Claims paid", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "property", "d": 550000, "c": 0}, {"id": "JE-2027Q4-M12-PROP-C2027", "m": "Claims paid", "a": 1000, "n": "Bank / cash settlement", "lob": "property", "d": 0, "c": 550000}, {"id": "JE-2027Q4-M13-MTPL-C2027", "m": "IFIE – unwind of discount", "a": 6000, "n": "IFIE – unwind of discount (P&L)", "lob": "motor_tpl", "d": 49974, "c": 0}, {"id": "JE-2027Q4-M13-MTPL-C2027", "m": "IFIE – unwind of discount", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_tpl", "d": 0, "c": 49974}, {"id": "JE-2027Q4-M15A-MTPL-C2027", "m": "Other attributable expenses incurred", "a": 5120, "n": "ISE – other directly attributable expenses", "lob": "motor_tpl", "d": 200000, "c": 0}, {"id": "JE-2027Q4-M15A-MTPL-C2027", "m": "Other attributable expenses incurred", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_tpl", "d": 0, "c": 200000}, {"id": "JE-2027Q4-M15A-MOD-C2027", "m": "Other attributable expenses incurred", "a": 5120, "n": "ISE – other directly attributable expenses", "lob": "motor_own_damage", "d": 80000, "c": 0}, {"id": "JE-2027Q4-M15A-MOD-C2027", "m": "Other attributable expenses incurred", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_own_damage", "d": 0, "c": 80000}, {"id": "JE-2027Q4-M15A-PROP-C2027", "m": "Other attributable expenses incurred", "a": 5120, "n": "ISE – other directly attributable expenses", "lob": "property", "d": 120000, "c": 0}, {"id": "JE-2027Q4-M15A-PROP-C2027", "m": "Other attributable expenses incurred", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "property", "d": 0, "c": 120000}, {"id": "JE-2027Q4-M15B-MTPL-C2027", "m": "Other attributable expenses paid", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_tpl", "d": 200000, "c": 0}, {"id": "JE-2027Q4-M15B-MTPL-C2027", "m": "Other attributable expenses paid", "a": 1000, "n": "Bank / cash settlement", "lob": "motor_tpl", "d": 0, "c": 200000}, {"id": "JE-2027Q4-M15B-MOD-C2027", "m": "Other attributable expenses paid", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "motor_own_damage", "d": 80000, "c": 0}, {"id": "JE-2027Q4-M15B-MOD-C2027", "m": "Other attributable expenses paid", "a": 1000, "n": "Bank / cash settlement", "lob": "motor_own_damage", "d": 0, "c": 80000}, {"id": "JE-2027Q4-M15B-PROP-C2027", "m": "Other attributable expenses paid", "a": 2130, "n": "ICL – LIC PV of future cash flows", "lob": "property", "d": 120000, "c": 0}, {"id": "JE-2027Q4-M15B-PROP-C2027", "m": "Other attributable expenses paid", "a": 1000, "n": "Bank / cash settlement", "lob": "property", "d": 0, "c": 120000}, {"id": "JE-2027Q4-M16-ENT", "m": "Non-attributable expenses paid", "a": 7000, "n": "Other operating expenses (non-attributable)", "lob": "unallocated", "d": 350000, "c": 0}, {"id": "JE-2027Q4-M16-ENT", "m": "Non-attributable expenses paid", "a": 1000, "n": "Bank / cash settlement", "lob": "unallocated", "d": 0, "c": 350000}], "pols": [{"id": "P01", "lob": "motor_tpl", "inc": "01.01.2027", "exp": "31.12.2027", "ccy": "ALL", "prem": 7300000, "comm": 730000, "canc": "", "note": ""}, {"id": "P02", "lob": "motor_tpl", "inc": "01.04.2027", "exp": "31.03.2028", "ccy": "ALL", "prem": 3660000, "comm": 366000, "canc": "", "note": "Quarterly instalments; the 01.01.2028 instalment is not yet due at year-end"}, {"id": "P03", "lob": "motor_tpl", "inc": "01.07.2027", "exp": "30.06.2028", "ccy": "ALL", "prem": 5490000, "comm": 549000, "canc": "", "note": ""}, {"id": "P04", "lob": "motor_own_damage", "inc": "01.01.2027", "exp": "31.12.2027", "ccy": "ALL", "prem": 1460000, "comm": 292000, "canc": "", "note": ""}, {"id": "P05", "lob": "motor_own_damage", "inc": "01.01.2027", "exp": "31.12.2027", "ccy": "ALL", "prem": 3650000, "comm": 730000, "canc": "30.06.2027", "note": "Cancelled 30.06.2027, pro-rata refund paid; no commission clawback"}, {"id": "P06", "lob": "motor_own_damage", "inc": "01.10.2027", "exp": "30.09.2028", "ccy": "EUR", "prem": 18300, "comm": 3660, "canc": "", "note": "EUR policy"}, {"id": "P07", "lob": "property", "inc": "01.01.2027", "exp": "31.12.2027", "ccy": "ALL", "prem": 2190000, "comm": 438000, "canc": "", "note": ""}, {"id": "P08", "lob": "property", "inc": "01.04.2027", "exp": "31.03.2028", "ccy": "ALL", "prem": 3660000, "comm": 732000, "canc": "", "note": "Two instalments; the 01.10.2027 instalment is overdue and unpaid at year-end"}, {"id": "P09", "lob": "property", "inc": "01.07.2027", "exp": "30.06.2028", "ccy": "EUR", "prem": 45750, "comm": 9150, "canc": "", "note": "EUR policy; large claim C6 in Q4"}, {"id": "P10", "lob": "property", "inc": "01.07.2027", "exp": "31.12.2027", "ccy": "ALL", "prem": 920000, "comm": 184000, "canc": "", "note": "6-month policy"}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '' : Math.round(n).toLocaleString('en-US');
+const fm = n => (n/1e6).toFixed(2);
+const td = n => `<td${n < 0 ? ' class="neg"' : ''}>${fmt(n)}</td>`;
+const row = l => D.pl.find(r => r.l === l);
+const rev = row('Insurance revenue'), ise = row('Insurance service expenses'), isr = row('INSURANCE SERVICE RESULT'), pbt = row('PROFIT BEFORE TAX');
+const liab = D.bs.find(r => r.l === 'Insurance contract liabilities');
+const okN = D.checks.filter(c => c.ok).length;
+const kp = [
+  [fm(rev.q[4]) + 'm', 'Insurance revenue'],
+  [fm(isr.q[4]) + 'm', 'Insurance service result'],
+  [fm(pbt.q[4]) + 'm', 'Profit before tax'],
+  [Math.round(-ise.q[4] / rev.q[4] * 100) + '%', 'Combined ratio'],
+  [fm(liab.v[3]) + 'm', 'Insurance contract liabilities 31.12'],
+  [okN + '/' + D.checks.length, 'Control checks OK', 'ok'],
+];
+document.getElementById('kpis').innerHTML = kp.map(k => `<div class="kpi ${k[2]||''}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+const mx = Math.max(...rev.q.slice(0,4));
+document.getElementById('chart').innerHTML = [0,1,2,3].map(i => `<div class="q"><b>Q${i+1}</b><div>
+  <div class="bar rev" style="width:${rev.q[i]/mx*78}%"><i>${fm(rev.q[i])}</i></div>
+  <div class="bar ise" style="width:${-ise.q[i]/mx*78}%"><i>${fm(-ise.q[i])}</i></div>
+  <div class="bar isr" style="width:${Math.max(0.6, Math.abs(isr.q[i])/mx*78)}%"><i>${isr.q[i] < 0 ? '−' : ''}${fm(Math.abs(isr.q[i]))}</i></div>
+</div></div>`).join('');
+const steps = [
+  ['Template data', 'Policies, premium transactions, claims per quarter-end, expenses'],
+  ['Premium side', 'Revenue pro rata by days, IACF, LRC per policy'],
+  ['Claims side', 'Case + BF IBNR, discounting (TPL), risk adjustment at 75%'],
+  ['Onerous test', 'Expected combined ratio per group; loss component'],
+  ['Journals', 'Mapped to a fictional chart of accounts; trial balance'],
+  ['P&L and checks', 'P&L, balance sheet, 17.100 roll-forward, 21 controls'],
+];
+document.getElementById('steps').innerHTML = steps.map((s, i) => `<div><b>${i+1}. ${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+document.getElementById('t-pnl').innerHTML = '<thead><tr><th>Line item</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>FY</th></tr></thead><tbody>' +
+  D.pl.map(r => `<tr class="${r.bold ? 'b' : ''} ${r.sub ? 's' : ''}"><td>${esc(r.l)}</td>${r.q.map(td).join('')}</tr>`).join('') + '</tbody>';
+document.getElementById('t-lob').innerHTML = '<thead><tr><th>Line item</th><th>Motor TPL</th><th>Motor own damage</th><th>Property</th><th>Unallocated</th><th>Total</th></tr></thead><tbody>' +
+  D.pl.filter(r => !/reinsurance|Investment|Net insurance financial|after reinsurance/.test(r.l)).map(r => `<tr class="${r.bold ? 'b' : ''} ${r.sub ? 's' : ''}"><td>${esc(r.l)}</td>${r.ln.map(td).join('')}</tr>`).join('') + '</tbody>';
+document.getElementById('t-bs').innerHTML = '<thead><tr><th></th><th>31.03.2027</th><th>30.06.2027</th><th>30.09.2027</th><th>31.12.2027</th></tr></thead><tbody>' +
+  D.bs.map(r => r.h ? `<tr class="h"><td colspan="5">${esc(r.l)}</td></tr>` : `<tr class="${r.bold ? 'b' : ''}"><td>${esc(r.l)}</td>${r.v.map(td).join('')}</tr>`).join('') + '</tbody>';
+const lobName = {motor_tpl:'Motor TPL', motor_own_damage:'Motor own damage', property:'Property'};
+document.getElementById('t-pol').innerHTML = '<thead><tr><th>Policy</th><th>Line</th><th>Cover</th><th>Ccy</th><th>Premium</th><th>Commission</th><th>What it tests</th></tr></thead><tbody>' +
+  D.pols.map(p => `<tr><td>${esc(p.id)}</td><td>${esc(lobName[p.lob] || p.lob)}</td><td>${esc(p.inc)} – ${esc(p.exp)}${p.canc ? ' (cancelled ' + esc(p.canc) + ')' : ''}</td><td>${esc(p.ccy)}</td><td>${fmt(p.prem)}</td><td>${fmt(p.comm)}</td><td>${esc(p.note || 'Standard annual policy')}</td></tr>`).join('') + '</tbody>';
+document.getElementById('t-j').innerHTML = '<thead><tr><th>Journal</th><th>Movement</th><th>Account</th><th>Line</th><th>Debit</th><th>Credit</th></tr></thead><tbody>' +
+  D.jl.map(j => `<tr><td>${esc(j.id)}</td><td style="text-align:left">${esc(j.m)}</td><td style="text-align:left">${esc(j.a)} ${esc(j.n)}</td><td style="text-align:left">${esc(j.lob)}</td><td>${j.d ? fmt(j.d) : ''}</td><td>${j.c ? fmt(j.c) : ''}</td></tr>`).join('') + '</tbody>';
+document.getElementById('ck').innerHTML = D.checks.map(c => `<div><b>${esc(c.id)}</b><span>${esc(c.t)}</span><span class="r ${c.ok ? '' : 'f'}">${c.ok ? 'OK' : 'FAIL'}</span></div>`).join('');
+document.getElementById('qs').innerHTML = D.qs.map((q, i) => `<div><b>${i+1}. ${esc(q.t)}</b><p><span>Default:</span> ${esc(q.d)}</p><p><span>Alternative:</span> ${esc(q.a)}</p></div>`).join('');
+
+const btn = document.getElementById('get'), msg = document.getElementById('msg');
+const FILE = 'IFRS17_PAA_prototype_FY2027.xlsx';
+let blob = null, dl = null;
+fetch('/_blob/b3a2384c79940fa1cacb220972a801fe').then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+  .then(b => { blob = b; ready(); }).catch(() => { btn.textContent = 'Workbook unavailable'; msg.textContent = 'The workbook file could not be loaded here.'; });
+function ready() { if (blob && dl) { btn.disabled = false; btn.textContent = 'Download Excel workbook (' + Math.round(blob.size / 1024) + ' KB)'; } }
+window.claude?.use?.('downloads').then(d => {
+  if (!d) { btn.textContent = 'Download not available in this view'; msg.textContent = 'Open this page in the Claude app or claude.ai to download the workbook.'; return; }
+  dl = d; ready();
+}).catch(() => { btn.textContent = 'Download not available in this view'; });
+btn.addEventListener('click', async () => {
+  if (!blob || !dl) return;
+  msg.textContent = '';
+  try {
+    await dl.save({ filename: FILE, data: blob });
+    msg.textContent = 'Saved. Open it in Excel or Numbers.';
+  } catch (e) {
+    const code = e && e.code;
+    msg.textContent = code === 'declined' ? 'Download cancelled.' :
+      code === 'rate_limited' ? 'A download prompt is already open – try again in a moment.' :
+      code === 'host_unavailable' ? 'This app cannot save files – open the page in a browser to download.' :
+      'The download did not go through here.';
+  }
+});
+}
+</script>
+</body>
+</html>

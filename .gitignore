@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Excel / LibreOffice lock files
+~$*.xlsx
+.~lock.*#
+# OS
+.DS_Store
+# Generated outputs (CLAUDE.md: data/ holds inputs; run outputs are not committed)
+data/output/
