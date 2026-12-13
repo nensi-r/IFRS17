@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXIST pitch draft</title>
+<meta name="claude:search" content="First draft of a start-up pitch for a German EXIST founder grant: a finance engine that gives small property and casualty insurers one reconciled set of numbers, from policy and claims data to reserves, journals and P&amp;L. Shows the elevator pitch, what it is, why it beats the status quo, who needs it, eligibility checks, a nine-slide outline and open questions. A pitch memo in black and white with mint highlights.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#a9a9a9);--line:light-dark(#e3e3e3,#2a2a2a);--mint:#b8f5d0;--on:light-dark(#111,#b8f5d0);--soft:light-dark(#f4f4f4,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:28px;margin-top:2.2em}h3{font-size:19px;margin-top:1.6em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--mint);color:#111}header .wrap{padding-block:40px}
+.kick{font-weight:600;margin:0 0 10px}
+blockquote.ep{margin:18px 0 0;font-size:18px;max-width:75ch;border-left:4px solid #111;padding-left:16px}
+ul.parts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+ul.parts li{background:#fff;border-radius:10px;padding:16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
+ul.parts .n{font:700 30px/1 "Space Grotesk",sans-serif}ul.parts p{margin:4px 0 0;font-size:15px;color:#333}
+.note{font-size:14px;margin-top:14px}
+nav.scroll{display:flex;gap:18px;padding:12px 20px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+nav a{color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;padding:10px 0;flex:none}
+ul.ck{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+ul.ck li{border:1px solid var(--line);border-radius:10px;padding:14px;border-top:4px solid var(--on)}ul.ck p{margin:4px 0 0;color:var(--mut);font-size:15px}
+blockquote{margin:12px 0;padding-left:14px;border-left:3px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+footer{padding:40px 20px;color:var(--mut);font-size:14px;text-align:center}
+</style></head><body>
+<header><div class="wrap">
+<p class="kick">[name] · EXIST-Gründungsstipendium · draft 1, 13 Dec 2026</p>
+<h1>One reconciled truth for small insurers’ numbers, before anyone talks about AI</h1>
+<blockquote class="ep">Small German P&amp;C insurers close their books on legacy policy and claims systems and spreadsheets that do not reconcile, so finance teams spend the quarter fixing data instead of steering the business – and they cannot use AI on top of that: “Using AI without clean systems and data is like putting a band-aid on a bullet wound.” [name] turns policy, premium and claims data into one reconciled, traceable set of numbers – reserves, journals, P&amp;L and an audit trail – first under IFRS 17, other standards to follow. Today it is an Excel prototype on synthetic data that runs the full chain and passes all 21 control checks; the EXIST year builds the software engine and tests it with insurers.</blockquote>
+<ul class="parts"><li><span class="n">A</span><div><b>What it is</b><p>A finance engine that turns an insurer’s policy, premium and claims data into one reconciled, traceable set of numbers: reserves, journals, P&amp;L, audit trail. Data first, then IFRS 17, then other standards on top. Sold as a licence with implementation and testing for the first quarters, then support on demand.</p></div></li><li><span class="n">B</span><div><b>Why better than today</b><p>Legacy policy and claims systems, a fractured data landscape, numbers nobody can reconcile. Four reasons: one reconciled truth, ready for AI, a faster and cheaper close, traceable for auditors.</p></div></li><li><span class="n">C</span><div><b>Who needs it</b><p>Small German P&amp;C insurers outside a group, then the EU. The buyer is the CFO. BaFin supervised 193 P&amp;C insurers in 2025 (preliminary); how many are small and independent is still to verify.</p></div></li></ul>
+<p class="note">Built only from your answers and sourced facts. Your claims (e.g. halving the finance effort) are marked as hypotheses. The engine is planned; the prototype is real.</p>
+</div></header>
+<nav class="scroll"><a href="#check">Check before applying</a><a href="#0-how-this-pitch-fits-the-exist-applicat">0. How this pitch fits the EXIST application</a><a href="#elevator-pitch-3-4-sentences">Elevator pitch (3–4 sentences)</a><a href="#part-a-what-it-is">Part A – What it is</a><a href="#part-b-why-it-is-better-than-the-status-">Part B – Why it is better than the status quo</a><a href="#part-c-who-needs-it">Part C – Who needs it</a><a href="#team-history-money-sustainability-outlin">Team, history, money, sustainability (outlines only)</a><a href="#slide-outline-9-slides">Slide outline (9 slides)</a><a href="#legal-and-regulatory-points-to-check-wit">Legal and regulatory points – to check with a lawyer or adviser</a><a href="#technical-claims-to-check-before-use">Technical claims to check before use</a><a href="#open-questions-for-the-founder-ranked-by">Open questions for the founder (ranked by what they block)</a></nav>
+<main class="wrap">
+<h2 id="check">Check before applying: four points</h2>
+<ul class="ck"><li><b>Host university</b><p>The university applies, not you, through its start-up network, with a professor as mentor. You have none yet: this blocks the application.</p></li><li><b>5 years since your degree</b><p>Graduates qualify for up to 5 years after their degree. Please give your degree date; the EXIST hotline can confirm edge cases.</p></li><li><b>Your current job</b><p>No active employment during the 12 months (a paused job is allowed, side work ≤ 20 hours a month). Check your contract with a lawyer.</p></li><li><b>HGB vs IFRS 17</b><p>Small independent German insurers probably report under HGB and Solvency II, not IFRS 17. Your order “data first, then IFRS 17” is kept, but the CFO case needs a reason.</p></li></ul>
+<h2 id="0-how-this-pitch-fits-the-exist-applicat">0. How this pitch fits the EXIST application</h2>
+<p><strong>What EXIST is.</strong> The EXIST-Gründungsstipendium (its official name today; often still
+called "Gründerstipendium") is a federal grant from the Federal Ministry for Economic Affairs
+and Energy (BMWE), co-funded by the EU (ESF Plus). It pays founders a monthly stipend
+for one year, plus a budget for equipment and coaching, while they build the product
+and the business plan at a German university. Facts and sources: EX-01 to EX-15.</p>
+<p><strong>What the application is.</strong> There is no pitch deck in the formal application. The
+core document is the <strong>Ideenpapier</strong> (idea paper): max. 15 pages, Arial 12 pt, 1.5 line
+spacing, in a fixed outline (EX-11). Letters of intent, mock-ups and video links may be
+attached. The university files the application, not the founder (EX-09).</p>
+<p><strong>What the slide deck is for.</strong> Talks with the university's start-up service
+(Gründungsnetzwerk) and a possible mentor, and the interim presentation during the
+funding year (EX-14). The deck below follows the same A–B–C logic as the Ideenpapier.</p>
+<p><strong>Language.</strong> The Ideenpapier may be in English only if no team member speaks German
+(EX-12). The founder is a DAV actuary, so the paper will most likely have to be
+<strong>in German</strong>. This draft is in English, as agreed; translate before submission.
+The deck has no language rule in the sources found.</p>
+<h3 id="map-pitch-parts-ideenpapier-outline-asse">Map: pitch parts → Ideenpapier outline → assessment sheet</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pitch part</th>
+<th>Ideenpapier section (pages)</th>
+<th>What the reviewers score (EX-13)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. What it is</td>
+<td>1.1 Innovation (~3); 1.4 Stand der Umsetzung (~1); 1.5 Projektplanung (~1)</td>
+<td>Innovation vs state of the art; clear product; protection of the lead; R&amp;D groundwork, feasibility; realistic work plan</td>
+</tr>
+<tr>
+<td>B. Why better</td>
+<td>1.1 Innovation; 1.2 Kundennutzen (~0.5); 3.1 Wettbewerb (~2)</td>
+<td>Customer benefit and need; competitor analysis and advantages</td>
+</tr>
+<tr>
+<td>C. Who needs it</td>
+<td>1.2 Kundennutzen; 3.2 Markteintritt (~1)</td>
+<td>Entry segment plausible; partners, multipliers; pilot customers, LOI; market chances and barriers</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>1.3 Gründungsvorgeschichte (~0.5); 2 Team (~3)</td>
+<td>Technical, business and industry skills; roles and availability; support (university, mentor)</td>
+</tr>
+<tr>
+<td>Money</td>
+<td>3.3 Finanzplanung (~1.5); 4 Mittelplanung (~0.5)</td>
+<td>Price model competitive; sales plan, P&amp;L to break-even, financing plan plausible</td>
+</tr>
+<tr>
+<td>Sustainability</td>
+<td>3.4 Nachhaltigkeit (~0.5)</td>
+<td>Contribution to the federal sustainability goals (SDGs); team diversity; women in the team</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sections 1.3, 2, 3.3, 3.4 and 4 are only outlined below. They need the founder's
+answers (see "Open questions").</p>
+<hr />
+<h2 id="elevator-pitch-3-4-sentences">Elevator pitch (3–4 sentences)</h2>
+<blockquote>
+<p>Small German property and casualty insurers close their books on legacy policy and
+claims systems and spreadsheets that do not reconcile, so their finance teams spend
+the quarter fixing data instead of steering the business – and they cannot use AI
+on top of that: "Using AI without clean systems and data is like putting a band-aid
+on a bullet wound." [name] is a finance engine designed to turn an insurer's policy,
+premium and claims data into one reconciled, traceable set of numbers – reserves,
+journal entries, P&amp;L and an audit trail – first under IFRS 17, with other reporting
+standards to follow on the same data. It is licensed as software, with
+implementation and testing for the first quarters and support on demand after
+that. Today it is an Excel prototype on synthetic data that runs the full chain and
+passes all 21 of its control checks; the EXIST year is to build the software engine
+and test the idea with insurers.</p>
+</blockquote>
+<p>Claims used: FC-01, FC-02, BD-01, BD-02, BD-03, BD-04, PR-01, PR-02.</p>
+<hr />
+<h2 id="part-a-what-it-is">Part A – What it is</h2>
+<p><em>Ideenpapier 1.1 Innovation, 1.4 Stand der Umsetzung, 1.5 Projektplanung.</em></p>
+<h3 id="a1-the-product-in-one-sentence">A1. The product in one sentence</h3>
+<p>[name] is a <strong>finance engine for small property and casualty insurers</strong>: one data
+layer for policies, premiums and claims, from which reserves, accounting results,
+journal entries, statements, controlling figures and an audit pack are produced, with
+every number traceable back to the source data.</p>
+<h3 id="a2-the-founder-s-design-principle-data-f">A2. The founder's design principle: data first</h3>
+<p>Founder: "data first, then one standard (IFRS 17), then others on top." (BD-04)</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it does</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Data</td>
+<td>One standard template for policies, premiums, claims, reinsurance. Validation report: missing fields, impossible dates, duplicates, claims without policies, movement checks. Planned: every business event stored once in an append-only event ledger</td>
+<td>Prototype: template and checks in Excel. Engine: <strong>planned</strong> (M1)</td>
+</tr>
+<tr>
+<td>2. First standard: IFRS 17 (PAA)</td>
+<td>Reserving (chain ladder, Bornhuetter-Ferguson, bootstrap), premium allocation approach, discounting, risk adjustment, onerous test, reinsurance held</td>
+<td>Prototype: simplified chain in Excel. Engine: <strong>planned</strong> (M2–M4)</td>
+</tr>
+<tr>
+<td>3. Accounting and reporting</td>
+<td>Journal entries, trial balance, P&amp;L, balance sheet, disclosure tables, controlling pack (plan vs actual, loss and combined ratios)</td>
+<td>Prototype: journals, TB, P&amp;L, balance sheet. Engine: <strong>planned</strong> (M5–M6)</td>
+</tr>
+<tr>
+<td>4. Audit pack</td>
+<td>Run manifest, SHA-256 hash of every input file, parameters, code version, reconciliation checks; journals released only when all checks pass</td>
+<td><strong>Planned</strong> (M7)</td>
+</tr>
+<tr>
+<td>5. Other standards "on top"</td>
+<td>E.g. German statutory accounts (HGB), Solvency II</td>
+<td><strong>Idea only.</strong> Not in the project plan; see open question 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Who does what: the insurer sends data and keeps its decisions; [name] computes and
+documents. The insurer's board, its actuary and its auditor keep their
+responsibilities. [name] supports the close; it does not sign it.</p>
+<h3 id="a3-what-is-new-innovation-to-be-sharpene">A3. What is new (innovation – to be sharpened with the founder)</h3>
+<p>The reviewers score "innovation compared with the state of the art" (EX-13). Candidate
+points, each true of the design today, none yet compared against competitors:</p>
+<ol>
+<li><strong>One reconciled data layer for every view.</strong> Accounting, actuarial and controlling
+   figures come from the same events, so they reconcile by construction instead of by
+   month-end spreadsheet work.</li>
+<li><strong>Reproducible close.</strong> Same inputs and parameters give identical outputs (fixed
+   seeds, deterministic journal ids). Planned: input hashes and a run manifest.</li>
+<li><strong>Actuarial depth built in.</strong> Reserving and the risk adjustment from a bootstrap
+   distribution are part of the same run, not a separate consultant's spreadsheet.</li>
+<li><strong>Sized for small insurers.</strong> One standard template, one engine, a licence – not a
+   large-company system that needs a long integration project.</li>
+<li><strong>AI-ready data.</strong> Clean, reconciled, documented data as the precondition for any
+   later AI use. Note: [name] does <strong>not</strong> contain AI today, and none is planned in
+   the project plan. This is an argument about data, not an AI feature.</li>
+</ol>
+<p><strong>Weak spot to address.</strong> A reviewer may see "IFRS 17 software" as existing technology.
+The paper must show, with sourced facts about competing products, what is new.
+Competitor research is still open (R-01).</p>
+<p><strong>Protecting the lead (Innovationsschutz).</strong> Software is hard to patent. Possible
+alternatives: speed, know-how, the data model, trade secrets, client lock-in through
+implementation. Founder to choose (open question 6).</p>
+<h3 id="a4-what-exists-today-stand-der-umsetzung">A4. What exists today (Stand der Umsetzung)</h3>
+<p>True today (PR-01, PR-02, PR-03):</p>
+<ul>
+<li><strong>Excel prototype, done 2026-12-12.</strong> One fictional insurer, 10 synthetic policies,
+  6 claims, three lines (motor third-party liability, motor own damage, property).</li>
+<li>It runs the whole chain in formulas: premiums → revenue and liability for remaining
+  coverage → claims, simplified IBNR, discounting, risk adjustment at 75% → onerous
+  test → journal entries → trial balance → P&amp;L, balance sheet, liability roll-forward.</li>
+<li><strong>21 of 21 control checks pass</strong> (re-run 2026-12-13).</li>
+<li>Simplifications: no reinsurance, fixed FX rate, approximate risk adjustment (no
+  bootstrap yet), 23 method choices still draft defaults.</li>
+<li><strong>All data is synthetic. The insurer is fictional.</strong> Its currency is the Albanian lek
+  (from the earlier Western Balkans plan); a German EUR version is needed for German
+  audiences (open question 4).</li>
+<li><strong>Not built yet:</strong> the software engine (milestones M1–M7). No calendar dates set.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Today</th>
+<th>During the EXIST year</th>
+<th>Needed later for a first marketable version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data template, validation</td>
+<td>Excel</td>
+<td><strong>to plan with founder</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Reserving, IFRS 17 PAA</td>
+<td>Excel, simplified</td>
+<td><strong>to plan</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Journals, statements</td>
+<td>Excel</td>
+<td><strong>to plan</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Audit pack</td>
+<td>–</td>
+<td><strong>to plan</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Other standards (HGB, Solvency II)</td>
+<td>–</td>
+<td>–</td>
+<td><strong>to decide</strong></td>
+</tr>
+<tr>
+<td>Hosting, security, user access</td>
+<td>–</td>
+<td>–</td>
+<td><strong>to decide</strong> (out of scope today)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a5-work-plan-for-the-funding-year-projek">A5. Work plan for the funding year (Projektplanung) – skeleton</h3>
+<p>The EXIST year is 12 months (EX-01). The project plan has milestones M1–M7 with sizes,
+not dates. A 12-month split is the founder's decision, made with <code>project-manager</code>.
+The founder is not a software engineer (CLAUDE.md), so the plan must say who builds
+the engine (open question 3).</p>
+<hr />
+<h2 id="part-b-why-it-is-better-than-the-status-">Part B – Why it is better than the status quo</h2>
+<p><em>Ideenpapier 1.1 Innovation, 1.2 Kundennutzen, 3.1 Wettbewerb.</em></p>
+<h3 id="b1-the-status-quo-in-the-founder-s-words">B1. The status quo, in the founder's words</h3>
+<p>All of this is <strong>the founder's view from experience (FC-01, FC-02)</strong>, not yet backed
+by public evidence or interviews:</p>
+<blockquote>
+<p>"These insurers have legacy systems in claims and policy handling; fractured data
+landscape, lack of ability to reconcile their own numbers, let alone make decisions
+using them."</p>
+<p>"They all want to use AI, but there is no way they can do so with the current
+landscape they have. Using AI without clean systems and data is like putting a
+band-aid on a bullet wound. This has to change."</p>
+</blockquote>
+<h3 id="b2-four-reasons-it-is-better-founder-all">B2. Four reasons it is better (founder: "all of the above")</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Argument</th>
+<th>What supports it today</th>
+<th>What is still missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>One reconciled truth.</strong> Accounting, actuarial and controlling numbers from one data set</td>
+<td>Prototype: ledger ties to measurement; cash ties to input data; 21 checks pass</td>
+<td>Test on real-sized, messy data (engine M1, M7)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Ready for AI.</strong> Clean, documented, reconciled data is the base any AI use needs</td>
+<td>Design: one template, validation report, planned event ledger</td>
+<td>Evidence that insurers' AI plans stall on data (FC-02)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Faster, cheaper close</strong></td>
+<td>None measured yet</td>
+<td>Time and cost of today's close at target insurers; time of a run on the engine (FC-07, FC-03)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Traceable for auditors</strong></td>
+<td>Prototype: every figure is a formula traceable to inputs; deterministic journal ids</td>
+<td>Audit pack (M7, planned); feedback from auditors</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b3-the-cost-argument-a-hypothesis-not-a-">B3. The cost argument – a hypothesis, not a fact</h3>
+<p>Founder: "They can cut at least half of their finance department with this." (FC-03)</p>
+<ul>
+<li>Status: <strong>hypothesis to validate.</strong> No measurement, no customer, no study behind it yet.</li>
+<li>How to test it in the EXIST year: interview CFOs on today's close (people, days,
+  external fees); time the engine on synthetic data of realistic size; compare.</li>
+<li>Wording for the Ideenpapier until then: "We expect a substantial reduction in
+  manual close effort; quantifying it is a goal of the funding year (hypothesis)."</li>
+<li>Note for the founder: section 3.4 scores sustainability against the federal SDGs.
+  "Cutting half the finance department" may read badly there; "freeing finance staff
+  from data repair for analysis and steering" says the same thing more safely
+  (open question 5).</li>
+</ul>
+<h3 id="b4-competition-wettbewerb-to-research">B4. Competition (Wettbewerb) – to research</h3>
+<p>The Ideenpapier needs ~2 pages with named competitors and a comparison table.
+Groups to cover, all <strong>to research with public sources (R-01)</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Compare on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-house Excel and legacy systems</td>
+<td>Effort, error risk, reconciliation, audit findings</td>
+</tr>
+<tr>
+<td>Big 4 and mid-size audit/advisory firms</td>
+<td>Price model, speed, independence (they may audit the same insurer)</td>
+</tr>
+<tr>
+<td>Actuarial consultancies</td>
+<td>Depth, recurring cost, data ownership</td>
+</tr>
+<tr>
+<td>IFRS 17 and finance software vendors</td>
+<td>Price, implementation length, fit for small insurers</td>
+</tr>
+<tr>
+<td>Group-provided tools</td>
+<td>Not relevant: target is non-group insurers (FC-05)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No competitor is named or compared until sourced (rule: compare on observable facts).</p>
+<h3 id="b5-why-now">B5. Why now</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Driver (founder)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cost pressure</strong> – "cut at least half of their finance department"</td>
+<td>Hypothesis (FC-03)</td>
+</tr>
+<tr>
+<td><strong>AI pressure</strong> – "They all want to use AI"</td>
+<td>Founder's claim (FC-02); public evidence to find</td>
+</tr>
+<tr>
+<td><strong>Legacy end of life</strong> – old policy and claims systems must be replaced</td>
+<td>Founder's claim (FC-04); to verify, e.g. vendor support end dates, industry surveys</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="part-c-who-needs-it">Part C – Who needs it</h2>
+<p><em>Ideenpapier 1.2 Kundennutzen, 3.2 Markteintritt.</em></p>
+<h3 id="c1-target-customer">C1. Target customer</h3>
+<ul>
+<li><strong>Germany first, then the EU</strong> (BD-02).</li>
+<li><strong>Small property and casualty (P&amp;C) insurers outside a group</strong> (BD-03). Founder's
+  reason: "usually group gives tools and guidelines, which are not necessarily good,
+  but are constraints." (FC-05)</li>
+<li><strong>Buyer: the CFO</strong> (FC-06).</li>
+</ul>
+<h3 id="c2-market-size-what-is-sourced-so-far">C2. Market size – what is sourced so far</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P&amp;C insurers under BaFin supervision, 2025</td>
+<td>193</td>
+<td>Sourced, preliminary (MK-01)</td>
+</tr>
+<tr>
+<td>Of these: small and outside a group</td>
+<td>?</td>
+<td>To verify (MK-02)</td>
+</tr>
+<tr>
+<td>Small insurers under federal-state (Länder) supervision</td>
+<td>?</td>
+<td>To verify (MK-03)</td>
+</tr>
+<tr>
+<td>Non-life insurers in the EU</td>
+<td>?</td>
+<td>To verify (MK-04)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No market value (TAM/SAM/SOM) is given until MK-02 and a price exist. TAM (total
+addressable market) = all spend on the problem; SAM (serviceable addressable market) =
+the part [name] can reach; SOM (serviceable obtainable market) = the part it can
+realistically win in the first years.</p>
+<h3 id="c3-market-entry-markteintritt">C3. Market entry (Markteintritt)</h3>
+<ul>
+<li>Entry segment: small non-group P&amp;C insurers in Germany (BD-03).</li>
+<li>Customers spoken to so far: <strong>none yet</strong> (PR-04). The reviewers ask for pilot
+  customers or letters of intent (LOI); these are optional attachments (EX-11).</li>
+<li>Possible multipliers, none contacted: audit firms, reinsurers, industry associations,
+  the DAV network. To decide with the founder.</li>
+<li>Certifications or standards needed for market entry: to research (e.g. insurers'
+  rules on outsourcing and IT; to check with a lawyer, see checklist below).</li>
+</ul>
+<h3 id="c4-reporting-basis-of-the-target-open-qu">C4. Reporting basis of the target – open question for the founder</h3>
+<p>The founder's choice stands: data first, then IFRS 17, then others (BD-04). The
+evidence below bears on it and is presented for the founder's decision only:</p>
+<ul>
+<li>IFRS group accounts are <strong>mandatory for capital-market-oriented parent companies</strong>
+  (§315e(1) HGB with Art. 4 of the IAS Regulation 1606/2002) and <strong>optional for
+  others</strong> (§315e(3) HGB) (RP-01).</li>
+<li>German insurers' own statutory accounts follow HGB with the insurance-specific rules
+  (§§341 ff. HGB, RechVersV) (RP-02, to verify).</li>
+<li>Supervisory reporting is Solvency II, except for "small insurers" under §211 VAG,
+  which in turn excludes liability business (RP-03, to verify).</li>
+</ul>
+<p>So a small, non-listed, non-group German P&amp;C insurer is probably <strong>not required</strong> to
+report under IFRS 17. If so, IFRS 17 as the first standard needs a reason the CFO
+accepts (e.g. a future buyer, a capital-market plan, IFRS as a management view), or
+HGB / Solvency II moves forward. See open question 1.</p>
+<hr />
+<h2 id="team-history-money-sustainability-outlin">Team, history, money, sustainability (outlines only)</h2>
+<p><strong>1.3 History of the idea.</strong> Founder chose "credentials + story": qualified actuary
+(DAV), IFRS 17 implementation and insurance FP&amp;A experience, plus why they saw the
+problem first-hand. The story text is still to be written by the founder; it must
+contain nothing about the employer (rule 4). Link to the host university: open.</p>
+<p><strong>2. Team.</strong> Solo founder, possibly a sales co-founder (BD-05). The reviewers score
+technical, business and industry skills (EX-13). Strong: industry and actuarial skill.
+Gap: software engineering (founder is not a software engineer). A sales co-founder
+fills a different gap. Open question 3.</p>
+<p><strong>3.3 Financial plan.</strong> Needs prices, a sales plan and a simple P&amp;L to break-even.
+Prices: not set (BD-07). Financing: EXIST stipend and budgets (EX-02 to EX-05), then
+to decide (bootstrapping, loans, investors).</p>
+<p><strong>3.4 Sustainability.</strong> To draft: e.g. SDG 8 (decent work, productivity) and SDG 9
+(industry, innovation). Founder to confirm.</p>
+<p><strong>4. Budget for the funding year.</strong> Coaching EUR 5,000; equipment and other costs up to
+EUR 10,000 solo or EUR 30,000 as a team (EX-04, EX-05). Line items to plan.</p>
+<hr />
+<h2 id="slide-outline-9-slides">Slide outline (9 slides)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Headline (the point)</th>
+<th>Bullets</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>[name]: one reconciled truth for small insurers' numbers</strong></td>
+<td>Finance engine for small P&amp;C insurers · Germany first, then EU · Founder: qualified actuary (DAV), IFRS 17 and FP&amp;A</td>
+<td>BD-02, BD-03</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Small insurers cannot reconcile their own numbers</strong></td>
+<td>Legacy policy and claims systems · Fractured data landscape · "lack of ability to reconcile their own numbers, let alone make decisions using them"</td>
+<td>Founder's view (FC-01)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>AI on bad data does not work</strong></td>
+<td>"They all want to use AI" · "Using AI without clean systems and data is like putting a band-aid on a bullet wound." · "This has to change."</td>
+<td>Founder's view (FC-02)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>[name] puts the data first, then the standards</strong></td>
+<td>One template, one data layer · Then IFRS 17 (PAA): reserving, journals, P&amp;L, disclosures · Then other standards on top · Every number traced to source</td>
+<td>BD-04; PROJECT_PLAN M1–M7 (planned)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Four reasons it beats today's close</strong></td>
+<td>One reconciled truth · Ready for AI · Faster, cheaper close (to be measured) · Traceable for auditors</td>
+<td>B2 table; FC-03, FC-07 hypotheses</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>The prototype runs the full chain today</strong></td>
+<td>Excel, 10 synthetic policies, fictional insurer · Premiums → reserves → IFRS 17 → journals → P&amp;L · 21 of 21 checks pass · Engine planned, no dates</td>
+<td>PR-01, PR-02; demo: prototype workbook</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Who needs it: small, independent P&amp;C insurers – and their CFO</strong></td>
+<td>193 P&amp;C insurers under BaFin supervision (2025, preliminary) · Target: small, outside a group · Buyer: CFO</td>
+<td>MK-01; MK-02 to verify; FC-05, FC-06</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Why now: cost, AI, legacy</strong></td>
+<td>Cost pressure (hypothesis: at least half of the finance team's effort) · AI pressure · Legacy systems at end of life</td>
+<td>FC-02, FC-03, FC-04 – all to validate</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>The EXIST year turns the prototype into software and tests it with insurers</strong></td>
+<td>Build engine M1–M7 (plan to set) · Interview CFOs, measure today's close · Licence + implementation + support model, prices to set · Team: solo, sales co-founder possible</td>
+<td>EX-01; BD-01, BD-05, BD-07</td>
+</tr>
+</tbody>
+</table></div>
+<p>Speaker notes: say "synthetic data" and "planned" every time slides 4 and 6 come up.
+Say "hypothesis" on slide 8.</p>
+<hr />
+<h2 id="legal-and-regulatory-points-to-check-wit">Legal and regulatory points – to check with a lawyer or adviser</h2>
+<ul>
+<li>Founder's current employment: EXIST excludes an active job; a dormant one
+  (sabbatical) is allowed; paid side work max. 20 hours per month (EX-08). Also check
+  the employment contract for side-activity, non-compete and IP clauses.</li>
+<li>IP: the host university should grant the start-up access to needed IP and transfer
+  prototypes and IP after the project (EX-09). Clarify who owns the existing prototype
+  and the code built during EXIST.</li>
+<li>Company must not be founded before the project starts (EX-10).</li>
+<li>Product development "on behalf of or in the direct interest of third parties" is
+  excluded (EX-15): pilots with insurers must not turn into contract work.</li>
+<li>Insurers' outsourcing and IT rules (VAG, BaFin guidance, EU DORA), data protection
+  (GDPR): affect how insurers can buy and use [name].</li>
+<li>Professional liability insurance; company form and location; tax.</li>
+</ul>
+<h2 id="technical-claims-to-check-before-use">Technical claims to check before use</h2>
+<p>To <code>ifrs17-expert</code> / <code>insurance-accounting-expert</code> via the main session: "PAA",
+"risk adjustment from bootstrap", "traceable for auditors", "audit pack",
+"reconciles by construction", and the reporting-basis points RP-01 to RP-04.</p>
+<h2 id="open-questions-for-the-founder-ranked-by">Open questions for the founder (ranked by what they block)</h2>
+<ol>
+<li><strong>EXIST eligibility</strong> (blocks the whole application): date of your university
+   degree (must be within 5 years at the start of funding, EX-07); how you would leave
+   or pause your current job (EX-08); which German university's start-up service you
+   will approach (EX-09).</li>
+<li><strong>Reporting basis for German targets</strong> (blocks Part A and the demo): keep
+   IFRS 17 first, or move HGB / Solvency II forward? (C4, RP-01 to RP-04)</li>
+<li><strong>Who builds the engine</strong> (blocks the work plan and Team section): solo with
+   tools, a technical co-founder, or freelancers paid from the equipment budget?</li>
+<li><strong>Demo for German audiences:</strong> keep the Albanian-lek prototype, or ask the main
+   session for a EUR, German-style synthetic insurer?</li>
+<li><strong>Wording of the cost claim</strong> (FC-03): keep "cut at least half of their finance
+   department", or "free at least half of the close effort for analysis"
+   (hypothesis either way)?</li>
+<li><strong>Innovation protection:</strong> which lead do you defend (speed, know-how, data model,
+   trade secrets)?</li>
+<li><strong>Prices</strong> (blocks 3.3): licence, implementation and support fees.</li>
+<li><strong>Name</strong> for [name].</li>
+</ol>
+<p>Last updated: 2026-12-13.</p>
+</main>
+<footer>Source: docs/business/PITCH.md, ASSUMPTIONS.md and FOUNDER_ANSWERS.md in the IFRS17 repository. Draft by the business-strategist agent; EXIST rules from official programme documents accessed 13 Dec 2026.</footer>
+</body></html>
