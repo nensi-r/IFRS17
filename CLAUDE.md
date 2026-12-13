@@ -1,21 +1,29 @@
-# CLAUDE.md – IFRS 17 Managed Close: Proof of Concept
+# CLAUDE.md – Finance engine for small P&C insurers: Proof of Concept
 
 ## What we are building
-A proof of concept (PoC) for a "managed close" service for small non-life insurers
-(first market: Albania, Kosovo, North Macedonia). Each quarter an insurer sends policy,
-premium and claims data in ONE standard template; the system returns finished numbers:
+A proof of concept (PoC) for a finance engine for small non-life (P&C) insurers outside a
+group (first market: Germany, then the EU). Principle: data first – one reconciled,
+traceable data layer – then one reporting standard (IFRS 17), then others on top. Each
+quarter an insurer's policy, premium and claims data come in through ONE standard
+template; the system returns finished numbers:
 
 1. Data validation report
 2. Reserving (claims triangles, ultimate losses, IBNR)
 3. IFRS 17 results under the Premium Allocation Approach (PAA)
-4. Journal entries for the insurer's accounting system
+4. Journal entries for the insurer's accounting system, trial balance, P&L and balance sheet
 5. IFRS 17 disclosure tables (reconciliations of insurance contract liabilities)
 6. Controlling pack (plan vs actual, loss ratios, combined ratio, KPIs)
 7. Audit pack (run log, input hashes, parameters, versions)
 
 Later (NOT in this PoC): a policy & claims administration module that writes into the
-same data model, Solvency II reporting, multi-client hosting. Design the data model so
+same data model (scope under review: decision 1 in `docs/PROJECT_PLAN.md`), HGB and
+Solvency II reporting on the same data, multi-client hosting. Design the data model so
 these can be added without rework.
+
+Business model (founder's decision, 2026-12-13): the engine is licensed as software, with
+implementation and maintenance/testing for the first quarters, then support on demand.
+Buyer: the CFO. The first funding route is the EXIST-Gründungsstipendium. Business plan and
+pitch live in `docs/business/` (kept by the `business-strategist` agent).
 
 The goal of the PoC is a credible end-to-end demo on synthetic data that I can show to
 insurers, auditors and investors: `close run --quarter 2027Q4` produces all outputs.
@@ -70,7 +78,7 @@ tests/
 
 ### Data template (one standard format for every client)
 - **Policies:** policy_id, product, line_of_business (motor_tpl, motor_own_damage,
-  property), inception_date, expiry_date, currency (ALL, EUR), sum_insured,
+  property), inception_date, expiry_date, currency (EUR; other currencies optional), sum_insured,
   written_premium, acquisition_costs, cancellation_date (optional).
 - **Premium transactions:** policy_id, transaction_date, amount, type (written,
   received, refunded).
@@ -126,9 +134,10 @@ claims without policies, premium vs policy mismatches, movement checks vs prior 
 - Reconciliation checks: premiums in template = premiums in results; claims paid tie out.
 
 ### Synthetic data
-- Generator for a fictional Albanian-style insurer: motor TPL (longer-tailed, bodily
-  injury), motor own damage and property (short-tailed, occasional large/earthquake
-  event); currency ALL with some EUR; 5 years of history, quarterly valuations;
+- Generator for a fictional German-style P&C insurer: motor TPL (longer-tailed, bodily
+  injury), motor own damage and property (short-tailed, occasional large natural-
+  catastrophe event such as storm or hail); currency EUR; 5 years of history, quarterly
+  valuations;
   quota share on property, excess of loss on motor TPL. Fixed seed. Realistic but
   clearly fictional.
 
