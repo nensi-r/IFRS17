@@ -119,6 +119,7 @@ Module numbers: 1–15 = ifrs17-expert, F1–F12 = insurance-accounting-expert.
 
 | # | Action | Owner |
 |---|---|---|
+| 0 | **First priority (your instruction, 2026-12-13): business plan and pitch before any build work.** Draft them in `docs/business/` | business-strategist, user |
 | 1 | Decide the first batch of decisions (section 4A, decisions 1–8) | user |
 | 2 | Brief on any first-batch decision you want explained (see "Briefs" column) | ifrs17-expert / insurance-accounting-expert |
 | 3 | If decision 1 changes scope: update the charter (`CLAUDE.md`) and the ideas-for-later list (`docs/LATER.md`); log decisions in the decision log (`docs/DECISIONS.md`) | main session |
@@ -205,3 +206,4 @@ opening-TB control (M5a).
 |---|---|
 | 2026-12-13 | Plan created from the state after the Excel prototype (commit a71de14) |
 | 2026-12-13 | Plan rewritten as the finance engine plan from both expert inputs: event ledger, merged milestones (M5 split into 5a/5b, new conditional M8), 23 merged decisions with a first batch of 8 (scope change = decision 1, open), merged risk list, backlog cleaned up |
+| 2026-12-13 | New first priority: business plan and pitch before any milestone work (user instruction); `business-strategist` agent added |
